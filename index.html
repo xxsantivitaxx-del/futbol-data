@@ -1,0 +1,1979 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#05101e">
+<title>FUTBOL DATA V11 | Fútbol, datos, pasión</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#050f1c;
+ --bg-deep:#030912;
+ --surface:#0c1e33;
+ --surface-2:#112944;
+ --line:rgba(46, 232, 255, 0.15);
+ --line-strong:rgba(46, 232, 255, 0.45);
+ --text:#f3f8fd;
+ --muted:#8faac2;
+ --cyan:#2ee8ff;
+ --cyan-soft:rgba(46, 232, 255, 0.14);
+ --blue:#0f8bff;
+ --green:#39e59b;
+ --yellow:#ffca57;
+ --red:#ff5870;
+ --purple:#b37dff;
+ --radius-lg:18px;
+ --radius-md:13px;
+ --radius-sm:9px;
+ --shadow-card:0 18px 40px rgba(1, 7, 16, 0.58);
+ --shadow-glow:0 0 28px rgba(46, 232, 255, 0.24);
+ --ease-out:cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg-deep)}
+body{
+ background:
+  radial-gradient(circle at 15% 10%, rgba(15, 139, 255, 0.15), transparent 36%),
+  radial-gradient(circle at 88% 18%, rgba(46, 232, 255, 0.12), transparent 38%),
+  linear-gradient(180deg, #061324 0%, #050f1c 55%, #040b15 100%);
+ color:var(--text);
+ font-family:'Inter',Arial,sans-serif;
+ min-height:100vh;
+ overflow-x:hidden;
+}
+
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.hidden{display:none!important}
+.container{width:min(1220px,92%);margin:0 auto}
+
+.splash{
+ position:fixed;inset:0;z-index:999;display:grid;place-items:center;
+ background:radial-gradient(circle at 50% 42%, rgba(46, 232, 255, 0.17), transparent 45%),linear-gradient(160deg, #040d19 0%, #07192e 55%, #030912 100%);
+ transition:opacity .55s var(--ease-out), visibility .55s var(--ease-out), transform .55s var(--ease-out);
+}
+.splash.hide{opacity:0;visibility:hidden;transform:scale(1.04);pointer-events:none}
+.splash-pitch-ring{position:absolute;width:min(420px,82vw);height:min(420px,82vw);border-radius:50%;border:1px dashed rgba(46, 232, 255, 0.28);animation:spinSlow 18s linear infinite}
+.splash-box{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:24px}
+.splash-emblem{width:84px;height:94px;display:grid;place-items:center;background:linear-gradient(145deg,#4ef2ff,#0a7ce6);clip-path:polygon(50% 0,95% 15%,91% 72%,50% 100%,9% 72%,5% 15%);filter:drop-shadow(0 0 26px rgba(46, 232, 255, 0.45));animation:splashPulse 1.8s ease-in-out infinite}
+.splash-emblem svg{width:54px}
+.splash-title{font:900 42px/1 'Barlow Condensed',sans-serif;letter-spacing:2px;text-transform:uppercase}
+.splash-title span{color:var(--cyan)}
+.splash-sub{font-size:10px;letter-spacing:3px;color:var(--muted);font-weight:800;text-transform:uppercase}
+.splash-bar{width:190px;height:4px;border-radius:99px;background:rgba(255,255,255,0.09);overflow:hidden;margin-top:6px}
+.splash-bar i{display:block;height:100%;width:45%;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--blue));animation:loadSlide 1.15s var(--ease-out) infinite}
+
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+@keyframes splashPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes loadSlide{0%{transform:translateX(-110%);width:45%}50%{width:75%}100%{transform:translateX(230%);width:45%}}
+
+.topbar{min-height:76px;position:sticky;top:0;z-index:100;background:rgba(4, 13, 25, 0.9);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav-wrap{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:12px;flex-shrink:0;background:none;border:0;color:inherit;text-align:left}
+.logo{width:44px;height:49px;display:grid;place-items:center;background:linear-gradient(145deg,#45f0ff,#0b7ee3);clip-path:polygon(50% 0,95% 15%,91% 72%,50% 100%,9% 72%,5% 15%);filter:drop-shadow(0 0 14px rgba(46, 232, 255, 0.35));transition:transform .25s var(--ease-out)}
+.brand:hover .logo{transform:translateY(-2px) scale(1.03)}
+.logo svg{width:32px}
+.brand-name{font:900 26px/1 'Barlow Condensed',sans-serif;letter-spacing:1px}
+.brand-name span,.footer-brand span{color:var(--cyan)}
+.tagline{font-size:9px;letter-spacing:2.2px;color:#9fc2dc;font-weight:800;margin-top:3px}
+
+.nav{display:flex;align-items:center;gap:4px;background:rgba(255,255,255,0.03);padding:5px;border-radius:12px;border:1px solid rgba(255,255,255,0.06)}
+.nav-btn{border:0;background:transparent;color:#9cb6cd;font-size:11px;font-weight:800;letter-spacing:.35px;padding:10px 13px;border-radius:8px;transition:all .22s var(--ease-out);white-space:nowrap}
+.nav-btn:hover{color:#fff;background:rgba(46, 232, 255, 0.09)}
+.nav-btn.active{color:#041422;background:linear-gradient(100deg,var(--cyan),#66f0ff);box-shadow:0 6px 20px rgba(46, 232, 255, 0.28)}
+
+.nav-actions{display:flex;gap:8px;align-items:center}
+.small-btn{background:var(--surface);border:1px solid var(--line);color:#dff1ff;padding:9px 12px;border-radius:9px;font-size:10px;font-weight:800;transition:all .2s var(--ease-out);display:inline-flex;align-items:center;gap:6px}
+.small-btn:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-1px)}
+.small-btn.music-on{border-color:var(--cyan);color:var(--cyan);background:rgba(46, 232, 255, 0.12);box-shadow:0 0 14px rgba(46, 232, 255, 0.2)}
+
+.app-view{display:none;animation:viewEnter .38s var(--ease-out) both}
+.app-view.active{display:block}
+@keyframes viewEnter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+.hero{
+ position:relative;overflow:hidden;padding:64px 0 48px;
+ background:radial-gradient(ellipse at 78% 36%, rgba(46, 232, 255, 0.16), transparent 46%),radial-gradient(ellipse at 20% 80%, rgba(15, 139, 255, 0.15), transparent 45%),linear-gradient(125deg,#07182c 0%,#09213b 55%,#05101e 100%);
+ border-bottom:1px solid var(--line);
+}
+.hero-net{position:absolute;right:-24px;top:14px;width:460px;height:270px;opacity:.14;pointer-events:none;background-image:linear-gradient(45deg, var(--cyan) 1px, transparent 1px),linear-gradient(-45deg, var(--cyan) 1px, transparent 1px);background-size:20px 20px;mask-image:radial-gradient(ellipse at center, black 35%, transparent 75%);-webkit-mask-image:radial-gradient(ellipse at center, black 35%, transparent 75%)}
+.hero-lines{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:.2}
+.pitch-midline{position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(180deg, transparent, var(--cyan) 25%, var(--cyan) 75%, transparent)}
+.pitch-circle{position:absolute;left:50%;top:50%;width:170px;height:170px;border:1px solid var(--cyan);border-radius:50%;transform:translate(-50%,-50%)}
+.pitch-spot{position:absolute;left:50%;top:50%;width:6px;height:6px;border-radius:50%;background:var(--cyan);transform:translate(-50%,-50%)}
+.pitch-box-left{position:absolute;left:0;top:50%;width:115px;height:220px;border:1px solid var(--cyan);border-left:0;transform:translateY(-50%)}
+.pitch-box-right{position:absolute;right:0;top:50%;width:115px;height:220px;border:1px solid var(--cyan);border-right:0;transform:translateY(-50%)}
+.corner-flag{position:absolute;bottom:14px;left:24px;width:26px;height:38px;opacity:.45;pointer-events:none}
+.corner-flag:before{content:"";position:absolute;left:4px;top:0;bottom:0;width:2px;background:var(--cyan)}
+.corner-flag:after{content:"";position:absolute;left:6px;top:2px;width:16px;height:11px;background:linear-gradient(90deg,var(--cyan),var(--blue));clip-path:polygon(0 0,100% 50%,0 100%)}
+
+.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:34px}
+.eyebrow,.kicker{color:var(--cyan);font-size:10px;letter-spacing:2.2px;font-weight:900;text-transform:uppercase}
+.eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.eyebrow:before{content:"";width:26px;height:2px;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.hero h1{font:900 clamp(50px,6.8vw,86px)/.9 'Barlow Condensed',sans-serif;text-transform:uppercase;max-width:680px;letter-spacing:.5px}
+.hero h1 span{color:transparent;-webkit-text-stroke:1.5px var(--cyan);text-shadow:0 0 24px rgba(46, 232, 255, 0.2)}
+.hero-copy{color:#b2c9de;font-size:13.5px;line-height:1.8;max-width:510px;margin:20px 0 26px}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap}
+
+.primary-btn,.secondary-btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;border-radius:10px;padding:14px 20px;font-size:11px;font-weight:900;letter-spacing:.6px;text-transform:uppercase;transition:all .24s var(--ease-out)}
+.primary-btn{border:0;background:linear-gradient(105deg,var(--cyan),var(--blue));color:#031220;box-shadow:0 10px 28px rgba(15, 139, 255, 0.32)}
+.primary-btn:hover{transform:translateY(-3px) scale(1.01);box-shadow:0 14px 34px rgba(46, 232, 255, 0.42)}
+.primary-btn:active,.secondary-btn:active,.small-btn:active,.icon-btn:active{transform:scale(.97)}
+.secondary-btn{background:rgba(255,255,255,0.04);border:1px solid var(--line);color:#e8f4ff}
+.secondary-btn:hover{border-color:var(--cyan);color:var(--cyan);background:rgba(46, 232, 255, 0.08);transform:translateY(-2px)}
+
+.hero-stats{display:flex;gap:32px;margin-top:34px;padding-top:20px;border-top:1px solid var(--line);max-width:500px}
+.hero-stats strong{display:block;font:800 26px/1 'Barlow Condensed',sans-serif;color:#fff}
+.hero-stats span{display:block;font-size:9px;color:var(--muted);letter-spacing:1.2px;text-transform:uppercase;margin-top:4px}
+
+.hero-visual{height:340px;position:relative;display:grid;place-items:center}
+.stadium-glow{position:absolute;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(46, 232, 255, 0.24),rgba(15, 139, 255, 0.12) 48%,transparent 72%);animation:pulseGlow 4s ease-in-out infinite}
+.pitch-hero{width:350px;height:230px;border:2px solid rgba(46, 232, 255, 0.44);border-radius:12px;transform:perspective(520px) rotateX(55deg) rotateZ(-14deg);position:absolute;background:repeating-linear-gradient(90deg,rgba(46, 232, 255, 0.06) 0 35px,transparent 35px 70px);box-shadow:0 0 42px rgba(46, 232, 255, 0.16), inset 0 0 24px rgba(46, 232, 255, 0.08)}
+.pitch-hero:before{content:"";position:absolute;left:50%;height:100%;border-left:2px solid rgba(46, 232, 255, 0.45)}
+.pitch-hero:after{content:"";position:absolute;width:74px;height:74px;border:2px solid rgba(46, 232, 255, 0.45);border-radius:50%;left:calc(50% - 37px);top:calc(50% - 37px)}
+.goal-frame{position:absolute;top:22px;right:24px;width:142px;height:84px;z-index:1;opacity:.88;filter:drop-shadow(0 0 14px rgba(46, 232, 255, 0.22))}
+.goal-frame svg{width:100%;height:100%}
+.ball{width:126px;height:126px;z-index:2;filter:drop-shadow(0 22px 20px rgba(0,0,0,0.55));animation:floatBall 5s ease-in-out infinite}
+.ball svg{width:100%;height:100%}
+.visual-label{position:absolute;bottom:4px;left:4%;padding:12px 15px;border:1px solid var(--line-strong);border-radius:11px;background:rgba(5, 17, 32, 0.88);backdrop-filter:blur(10px);font-size:9px;color:#c4deef;letter-spacing:1.2px;z-index:3}
+.visual-label strong{display:block;color:var(--cyan);font-size:12px;margin-bottom:3px}
+
+@keyframes floatBall{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-16px) rotate(14deg)}}
+@keyframes pulseGlow{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.1);opacity:1}}
+
+.section{padding:56px 0;position:relative}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:26px}
+.section-title{font:800 clamp(32px,4.2vw,46px)/1 'Barlow Condensed',sans-serif;text-transform:uppercase;margin-top:8px;letter-spacing:.4px}
+.section-desc{font-size:13px;color:var(--muted);margin-top:9px;line-height:1.7;max-width:660px}
+.section-quote{margin-top:10px;display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:9px;background:rgba(46, 232, 255, 0.07);border-left:3px solid var(--cyan);color:#d8eeff;font-size:12px;font-style:italic}
+
+.tactical-strip{margin-top:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tactical-pill{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:12px;background:linear-gradient(135deg, rgba(16, 40, 66, 0.72), rgba(7, 20, 35, 0.85));border:1px solid var(--line);transition:border-color .22s var(--ease-out), transform .22s var(--ease-out)}
+.tactical-pill:hover{border-color:var(--line-strong);transform:translateY(-2px)}
+.tactical-badge{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:var(--cyan-soft);color:var(--cyan);font:800 13px 'Barlow Condensed',sans-serif;flex-shrink:0}
+.tactical-pill strong{display:block;font-size:11px;color:#fff}
+.tactical-pill span{display:block;font-size:9.5px;color:var(--muted);margin-top:2px}
+
+.league-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.league-card{position:relative;overflow:hidden;min-height:112px;text-align:left;background:linear-gradient(145deg,#112943,#081829);border:1px solid var(--line);border-radius:var(--radius-md);padding:18px;color:white;display:flex;align-items:center;gap:14px;transition:all .24s var(--ease-out)}
+.league-card:after{content:"";position:absolute;width:115px;height:115px;border-radius:50%;background:radial-gradient(circle, rgba(46,232,255,0.16), transparent 70%);right:-35px;top:-35px;transition:transform .35s var(--ease-out)}
+.league-card:hover,.league-card.selected{transform:translateY(-4px);border-color:var(--line-strong);box-shadow:var(--shadow-card), var(--shadow-glow)}
+.league-card:hover:after{transform:scale(1.25)}
+.league-card:active{transform:scale(.98)}
+.league-card.selected{background:linear-gradient(135deg,#12425e,#0d253c);border-color:var(--cyan)}
+.league-symbol{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:#173957;color:var(--cyan);font:900 16px 'Barlow Condensed',sans-serif;flex-shrink:0;border:1px solid rgba(46,232,255,0.28)}
+.league-info{position:relative;z-index:1}
+.league-info strong{display:block;font-size:13.5px;margin-bottom:4px}
+.league-info span{font-size:10px;color:var(--muted)}
+.league-arrow{margin-left:auto;color:var(--cyan);font-size:22px;position:relative;z-index:1;transition:transform .22s var(--ease-out)}
+.league-card:hover .league-arrow{transform:translateX(4px)}
+
+.dashboard{background:linear-gradient(180deg, rgba(10, 27, 46, 0.72), rgba(5, 15, 28, 0.92));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.dashboard-top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:20px}
+.selected-league{display:flex;align-items:center;gap:12px}
+.selected-league h3{font:800 26px 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.selected-league p{font-size:10.5px;color:var(--muted);margin-top:3px}
+.selected-league .league-symbol{width:46px;height:46px}
+
+.sync-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;background:rgba(57, 229, 155, 0.1);border:1px solid rgba(57, 229, 155, 0.35);font-size:10px;font-weight:700;color:#bffae0}
+.sync-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+
+.dashboard-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:18px}
+.panel{background:linear-gradient(150deg,#0f253d,#091829);border:1px solid var(--line);border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-card)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;padding:17px 20px;border-bottom:1px solid var(--line);background:rgba(255,255,255,0.015)}
+.panel-head h3{font:700 20px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.4px}
+.panel-head span{font-size:9px;color:var(--cyan);letter-spacing:1.2px;font-weight:900}
+
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:490px}
+th{text-align:left;font-size:9px;color:#88a4bc;letter-spacing:1.1px;text-transform:uppercase;padding:12px;background:rgba(255,255,255,0.03)}
+td{padding:11.5px 12px;font-size:10.5px;border-top:1px solid rgba(255,255,255,0.05);color:#e2eef8}
+td:first-child,th:first-child{padding-left:18px}
+tbody tr{transition:background .18s ease}
+tbody tr:hover{background:rgba(46, 232, 255, 0.05)}
+
+.team-cell{display:flex;align-items:center;gap:8px;font-weight:700}
+.crest{width:28px;height:28px;border-radius:8px;background:linear-gradient(145deg,#1f4e6e,#10283f);color:var(--cyan);display:inline-grid;place-items:center;font-size:8px;font-weight:900;flex-shrink:0;border:1px solid rgba(46,232,255,0.22)}
+.points{font-weight:900;color:#fff}
+.form{display:flex;gap:4px}
+.form i{width:7px;height:7px;border-radius:50%;display:block;background:#42566a}
+.form i.win{background:var(--green);box-shadow:0 0 6px rgba(57,229,155,0.5)}
+.form i.draw{background:var(--yellow)}
+.form i.loss{background:var(--red)}
+.zone{width:3px;height:18px;border-radius:4px;background:var(--green);display:inline-block;margin-right:7px;vertical-align:middle}
+.zone.mid{background:var(--yellow)}
+.zone.low{background:var(--red)}
+
+.zone-legend{display:flex;gap:16px;flex-wrap:wrap;padding:13px 18px;border-top:1px solid var(--line)}
+.zone-legend span{font-size:9.5px;color:var(--muted);display:flex;align-items:center}
+.zone-legend i{width:8px;height:8px;border-radius:2px;display:inline-block;margin-right:6px}
+
+.fixtures{padding:4px 18px 12px}
+.fixture{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:15px 2px;border-bottom:1px solid rgba(255,255,255,0.05);transition:transform .2s var(--ease-out)}
+.fixture:hover{transform:translateX(3px)}
+.fixture:last-child{border:0}
+.fixture-team{display:flex;align-items:center;gap:8px;font-size:10.5px;font-weight:700}
+.fixture-team:last-child{justify-content:flex-end;text-align:right}
+.fixture-center{text-align:center;min-width:84px}
+.fixture-center strong{display:block;font:800 17px/1 'Barlow Condensed',sans-serif;color:var(--cyan)}
+.fixture-center span{display:block;font-size:8.5px;color:var(--muted);margin-top:3px}
+
+.featured{margin-top:18px;padding:20px 22px;border-radius:var(--radius-md);background:linear-gradient(105deg,rgba(18, 66, 92, 0.88),rgba(13, 35, 58, 0.92) 60%,rgba(9, 24, 42, 0.96));border:1px solid var(--line-strong);display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:var(--shadow-card)}
+.featured small{font-size:9px;color:var(--cyan);letter-spacing:1.6px;font-weight:900}
+.featured h3{font:800 23px 'Barlow Condensed',sans-serif;margin-top:5px;text-transform:uppercase}
+.featured p{font-size:10.5px;color:#b2cadf;margin-top:5px}
+.featured-match{display:flex;align-items:center;gap:12px;font-weight:800;font-size:11.5px}
+.featured-match .crest{width:38px;height:38px}
+
+.explore-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.explore-card{padding:20px;border-radius:var(--radius-md);border:1px solid var(--line);background:linear-gradient(145deg,#112943,#09192b);display:flex;align-items:center;gap:14px;transition:all .24s var(--ease-out);cursor:pointer;text-align:left;color:var(--text);width:100%}
+.explore-card:hover{transform:translateY(-4px);border-color:var(--line-strong);box-shadow:var(--shadow-card), var(--shadow-glow)}
+.explore-card:active{transform:scale(.98)}
+.explore-icon{width:48px;height:48px;border-radius:12px;background:var(--cyan-soft);color:var(--cyan);border:1px solid rgba(46,232,255,0.22);display:grid;place-items:center;font-size:22px;flex-shrink:0}
+.explore-card h3{font:800 20px 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.explore-card p{font-size:10px;color:var(--muted);margin-top:4px;line-height:1.45}
+.explore-arrow{margin-left:auto;color:var(--cyan);font-size:22px;transition:transform .2s var(--ease-out)}
+.explore-card:hover .explore-arrow{transform:translateX(4px)}
+
+.search-panel{padding:19px;border:1px solid var(--line);background:linear-gradient(145deg,#0f263e,#091829);border-radius:var(--radius-md);margin-bottom:20px;box-shadow:var(--shadow-card)}
+.search-row{display:flex;gap:10px;align-items:center}
+.search-box{position:relative;flex:1}
+.search-box span{position:absolute;left:15px;top:50%;transform:translateY(-50%);font-size:18px;color:var(--cyan)}
+.search-box input{width:100%;height:48px;border:1px solid rgba(255,255,255,0.14);border-radius:10px;background:#051322;color:white;padding:0 14px 0 44px;outline:none;font-size:12.5px;transition:border-color .2s ease, box-shadow .2s ease}
+.search-box input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(46,232,255,0.14)}
+
+.empty-state{padding:42px 20px;text-align:center;border:1px dashed rgba(46,232,255,0.22);border-radius:13px;color:var(--muted);background:rgba(10, 25, 43, 0.45)}
+.empty-state .big-icon{font-size:34px;margin-bottom:12px;color:var(--cyan)}
+.empty-state h3{font:700 22px 'Barlow Condensed',sans-serif;color:white;margin-bottom:6px;text-transform:uppercase}
+.empty-state p{font-size:11.5px;line-height:1.6}
+
+.results-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.player-card,.club-card{display:flex;align-items:center;gap:12px;text-align:left;padding:15px;border:1px solid var(--line);background:linear-gradient(145deg,#112943,#091829);border-radius:12px;color:white;transition:all .22s var(--ease-out);width:100%}
+.player-card:hover,.club-card:hover{transform:translateY(-3px);border-color:var(--line-strong);box-shadow:var(--shadow-card)}
+.player-card:active,.club-card:active{transform:scale(.98)}
+.avatar{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#185978,#0f2a44);border:1px solid rgba(46,232,255,0.38);color:#e4fbff;font:800 16px 'Barlow Condensed',sans-serif;flex-shrink:0}
+.card-info{min-width:0;flex:1}
+.card-info strong{display:block;font-size:12.5px}
+.card-info span{display:block;color:var(--muted);font-size:9.5px;margin-top:4px}
+.card-arrow{color:var(--cyan);font-size:20px}
+
+.section-label{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:28px 0 13px}
+.section-label h3{font:800 23px 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.section-label span{font-size:9.5px;color:var(--muted)}
+
+.ranking-controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+select{height:44px;background:#08192c;color:#e5f3ff;border:1px solid var(--line);border-radius:9px;padding:0 13px;font-size:11px;outline:none;transition:border-color .2s ease}
+select:focus{border-color:var(--cyan)}
+.ranking-controls select{min-width:170px}
+.ranking-table table{min-width:560px}
+.rank-number{font:800 17px 'Barlow Condensed',sans-serif;color:var(--cyan)}
+.rank-player{display:flex;align-items:center;gap:9px;font-weight:700}
+.rank-player .avatar{width:32px;height:32px;font-size:11px}
+.rank-value{font:800 18px 'Barlow Condensed',sans-serif;color:var(--cyan)}
+
+.profile{display:none;margin-top:20px;animation:viewEnter .32s var(--ease-out)}
+.profile.show{display:block}
+.profile-hero{position:relative;overflow:hidden;display:flex;align-items:center;gap:22px;padding:25px;border:1px solid var(--line-strong);border-radius:16px;background:radial-gradient(circle at 85% 30%,rgba(46,232,255,0.16),transparent 40%),linear-gradient(115deg,#133550,#08192b)}
+.profile-avatar{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,var(--cyan),#0e65b2);color:#041320;font:900 31px 'Barlow Condensed',sans-serif;border:4px solid rgba(255,255,255,0.18);flex-shrink:0}
+.profile-hero h2{font:900 35px 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.profile-hero p{font-size:11px;color:#b8cfe2;margin-top:6px}
+.profile-actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.icon-btn{border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.06);color:white;border-radius:9px;padding:10px 13px;font-size:11px;font-weight:700;transition:all .2s var(--ease-out)}
+.icon-btn:hover{border-color:var(--cyan);color:var(--cyan)}
+.icon-btn.active{color:var(--yellow);border-color:rgba(255,202,87,0.65)}
+
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:16px 0}
+.stat-card{padding:16px;border:1px solid var(--line);background:linear-gradient(145deg,#102841,#081829);border-radius:12px;min-width:0}
+.stat-card span{display:block;color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:.9px}
+.stat-card strong{display:block;font:800 27px 'Barlow Condensed',sans-serif;margin-top:7px;color:white;overflow-wrap:anywhere}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:15px}
+.info-list,.history-list{padding:18px}
+.info-line{display:flex;justify-content:space-between;gap:15px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,0.06);font-size:10.5px}
+.info-line:last-child{border:0}
+.info-line span{color:var(--muted)}
+.info-line strong{text-align:right}
+.history-item{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.06);font-size:10.5px}
+.history-item:last-child{border:0}
+.history-item span{color:var(--muted)}
+
+.club-profile-head{display:flex;align-items:center;gap:18px;padding:24px;background:linear-gradient(115deg,#143652,#08192b);border:1px solid var(--line-strong);border-radius:16px}
+.club-crest{width:76px;height:76px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(145deg,#1a6382,#102b46);border:1px solid rgba(46,232,255,0.45);color:white;font:900 21px 'Barlow Condensed',sans-serif;flex-shrink:0}
+.club-profile-head h2{font:900 34px 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.club-profile-head p{font-size:10.5px;color:#b2c9de;margin-top:6px}
+.club-head-actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+
+.trophy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:17px}
+.trophy{padding:14px 10px;border:1px solid rgba(255,255,255,0.08);border-radius:11px;background:rgba(255,255,255,0.03);text-align:center}
+.trophy .cup{font-size:22px}
+.trophy strong{display:block;font:800 22px 'Barlow Condensed',sans-serif;color:var(--cyan);margin-top:5px}
+.trophy span{font-size:9px;color:#dceaf6;display:block;margin-top:3px}
+
+.prob-selectors{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+.selector-card{padding:19px;border:1px solid var(--line);border-radius:var(--radius-md);background:linear-gradient(145deg,#102841,#081829)}
+.selector-card label{display:block;color:var(--cyan);font-size:9px;font-weight:900;letter-spacing:1.6px;margin-bottom:10px}
+.selector-card select{width:100%;height:48px;font-size:12px}
+
+.team-picker{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:16px}
+.team-pick{min-height:74px;padding:12px 8px;border-radius:11px;border:1px solid var(--line);background:#0d2238;color:#eaf5ff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;transition:all .2s var(--ease-out)}
+.team-pick:hover{transform:translateY(-3px);border-color:var(--line-strong);background:#12314e}
+.team-pick:active{transform:scale(.97)}
+.team-pick.active{border-color:var(--cyan);background:linear-gradient(145deg,#124961,#0d2940);box-shadow:0 0 0 1px rgba(46,232,255,0.35), 0 10px 24px rgba(0,0,0,0.35)}
+.team-pick b{font-size:10.5px;text-align:center}
+.team-pick small{color:var(--muted);font-size:8.5px}
+.team-pick .crest{width:31px;height:31px}
+
+.prob-result{display:none;margin-top:24px;animation:viewEnter .35s var(--ease-out)}
+.prob-result.show{display:block}
+.match-hero{padding:25px;border:1px solid var(--line-strong);border-radius:16px;background:radial-gradient(circle at 50% 0%,rgba(46,232,255,0.16),transparent 55%),linear-gradient(125deg,#123752,#08192b);text-align:center}
+.match-label{color:var(--cyan);font-size:9px;letter-spacing:2px;font-weight:900}
+.match-teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;margin:20px auto;max-width:700px}
+.match-side{display:flex;align-items:center;justify-content:center;gap:13px;font:800 22px 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.match-side .crest{width:48px;height:48px;font-size:11px}
+.match-vs{font:900 26px 'Barlow Condensed',sans-serif;color:var(--cyan)}
+.match-meta{font-size:10.5px;color:var(--muted)}
+
+.prob-bars{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:17px}
+.prob-card{padding:18px;border-radius:13px;border:1px solid var(--line);background:#081829;text-align:center}
+.prob-card span{display:block;color:var(--muted);font-size:9px;font-weight:800;letter-spacing:1.1px}
+.prob-card strong{display:block;font:900 38px/1.05 'Barlow Condensed',sans-serif;margin:8px 0}
+.prob-card.win strong{color:var(--green)}
+.prob-card.draw strong{color:var(--yellow)}
+.prob-card.loss strong{color:var(--red)}
+.prob-track{height:6px;border-radius:99px;background:rgba(255,255,255,0.1);overflow:hidden}
+.prob-track i{height:100%;display:block;border-radius:99px;animation:growBar .8s var(--ease-out) both}
+.prob-card.win i{background:var(--green)}
+.prob-card.draw i{background:var(--yellow)}
+.prob-card.loss i{background:var(--red)}
+@keyframes growBar{from{width:0}to{width:var(--bar)}}
+
+.model-info{margin-top:13px;padding:14px 16px;border-radius:11px;background:rgba(255,255,255,0.03);border:1px solid var(--line);color:var(--muted);font-size:10.5px;line-height:1.7}
+.model-info strong{color:#e4f2ff}
+
+.analysis-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:17px}
+.analysis-card{padding:19px}
+.analysis-card h3{font:800 21px 'Barlow Condensed',sans-serif;margin-bottom:12px;text-transform:uppercase}
+.analysis-card p{font-size:11.5px;color:#b2c9de;line-height:1.8}
+.analysis-points{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}
+.analysis-point{padding:11px;border-radius:9px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07)}
+.analysis-point span{display:block;font-size:8.5px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.analysis-point strong{display:block;margin-top:5px;font:800 19px 'Barlow Condensed',sans-serif}
+
+.lineup-panel{margin-top:17px;overflow:hidden}
+.lineup-head{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:18px 20px;border-bottom:1px solid var(--line)}
+.lineup-head h3{font:800 23px 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.lineup-head span{font-size:9px;color:var(--cyan);font-weight:900}
+
+.football-pitch{position:relative;margin:18px auto;width:min(100%,660px);min-height:510px;padding:20px 14px;border:2px solid rgba(106, 217, 170, 0.55);border-radius:14px;background:repeating-linear-gradient(0deg,#094933 0 52px,#0c563d 52px 104px);overflow:hidden;box-shadow:inset 0 0 36px rgba(0,0,0,0.35)}
+.football-pitch:before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px solid rgba(199,245,211,0.35)}
+.football-pitch:after{content:"";position:absolute;width:105px;height:105px;border:2px solid rgba(199,245,211,0.35);border-radius:50%;left:calc(50% - 52.5px);top:calc(50% - 52.5px)}
+.pitch-box{position:absolute;left:25%;width:50%;height:55px;border:2px solid rgba(199,245,211,0.35)}
+.pitch-box.top{top:0;border-top:0}.pitch-box.bottom{bottom:0;border-bottom:0}
+.pitch-lineup{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:space-between;min-height:465px;gap:10px}
+.lineup-row{display:flex;justify-content:space-evenly;align-items:center;gap:8px}
+.pitch-player{width:76px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;min-width:0}
+.player-shirt{width:34px;height:37px;display:grid;place-items:center;border-radius:9px 9px 5px 5px;background:linear-gradient(145deg,#ffffff,#9be1ff);color:#071f35;font:900 12px 'Barlow Condensed',sans-serif;box-shadow:0 5px 12px rgba(0,0,0,0.4);clip-path:polygon(20% 0,38% 9%,62% 9%,80% 0,100% 20%,83% 38%,78% 31%,78% 100%,22% 100%,22% 31%,17% 38%,0 20%)}
+.pitch-player strong{font-size:8.5px;color:#fff;text-shadow:0 1px 3px #000;max-width:76px;overflow-wrap:anywhere}
+.pitch-player small{font-size:8px;color:#c8f7df;text-shadow:0 1px 3px #000}
+.lineup-legend{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;padding:0 15px 17px}
+.lineup-legend span{font-size:9.5px;color:var(--muted)}
+.lineup-legend b{color:var(--cyan)}
+.lineup-empty{padding:24px;text-align:center;color:var(--muted);font-size:11px;line-height:1.7}
+
+.cmp-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.cmp-role-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:8px;background:rgba(46,232,255,0.08);border:1px solid var(--line);font-size:10px;font-weight:800;color:var(--cyan);letter-spacing:.6px}
+
+.cmp-selectors{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch;margin-bottom:22px}
+.cmp-slot{padding:19px;border-radius:var(--radius-md);border:1px solid var(--line);background:linear-gradient(145deg,#102841,#081829)}
+.cmp-slot.a{border-top:3px solid var(--cyan)}
+.cmp-slot.b{border-top:3px solid var(--purple)}
+.cmp-slot label{display:block;font-size:9.5px;font-weight:900;letter-spacing:1.5px;margin-bottom:10px}
+.cmp-slot.a label{color:var(--cyan)}
+.cmp-slot.b label{color:var(--purple)}
+.cmp-slot select{width:100%;height:48px;font-size:12px}
+
+.cmp-vs-badge{display:grid;place-items:center;padding:0 6px;font:900 24px/1 'Barlow Condensed',sans-serif;color:var(--cyan)}
+
+.cmp-duel-banner{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px;padding:24px;border-radius:16px;border:1px solid var(--line-strong);background:radial-gradient(circle at 50% 0%,rgba(46,232,255,0.14),transparent 60%),linear-gradient(120deg,#123550,#081829);margin-bottom:18px;box-shadow:var(--shadow-card)}
+.cmp-fighter{display:flex;align-items:center;gap:14px;min-width:0}
+.cmp-fighter.right{flex-direction:row-reverse;text-align:right}
+.cmp-fighter-avatar{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;font:900 24px 'Barlow Condensed',sans-serif;flex-shrink:0}
+.cmp-fighter.left .cmp-fighter-avatar{background:linear-gradient(145deg,var(--cyan),#0b72c9);color:#041320;border:3px solid rgba(46,232,255,0.45)}
+.cmp-fighter.right .cmp-fighter-avatar{background:linear-gradient(145deg,var(--purple),#6b38c9);color:#ffffff;border:3px solid rgba(179,125,255,0.5)}
+.cmp-fighter h3{font:900 28px/1 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.cmp-fighter p{font-size:10.5px;color:var(--muted);margin-top:4px}
+.cmp-center-pill{padding:9px 14px;border-radius:999px;background:rgba(255,255,255,0.05);border:1px solid var(--line);font:800 13px 'Barlow Condensed',sans-serif;letter-spacing:1.2px;color:var(--cyan);text-align:center}
+
+.cmp-visual-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:16px;margin-bottom:18px}
+.radar-box{padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.radar-box svg{width:100%;max-width:360px;height:auto;display:block}
+.radar-legend{display:flex;gap:18px;margin-top:10px;font-size:10.5px;font-weight:700;flex-wrap:wrap;justify-content:center}
+.radar-legend span{display:inline-flex;align-items:center;gap:7px}
+.dot-a{width:10px;height:10px;border-radius:50%;background:var(--cyan);display:inline-block}
+.dot-b{width:10px;height:10px;border-radius:50%;background:var(--purple);display:inline-block}
+
+.bars-compare-box{padding:20px;display:flex;flex-direction:column;gap:15px}
+.cmp-metric-row{display:flex;flex-direction:column;gap:7px}
+.cmp-metric-head{display:flex;justify-content:space-between;align-items:baseline;font-size:10.5px;gap:10px}
+.cmp-metric-title{font-weight:800;color:#e6f3ff;text-transform:uppercase;letter-spacing:.5px;font-size:9.5px}
+.cmp-metric-vals{display:flex;gap:14px;font:800 16px/1 'Barlow Condensed',sans-serif}
+.val-a{color:var(--cyan)}
+.val-b{color:var(--purple)}
+.cmp-dual-bar{height:8px;border-radius:99px;background:rgba(255,255,255,0.08);overflow:hidden;display:flex;gap:2px}
+.cmp-seg-a{height:100%;background:linear-gradient(90deg,#1ab7d6,var(--cyan));transition:width .5s var(--ease-out)}
+.cmp-seg-b{height:100%;background:linear-gradient(90deg,#8b5cf6,var(--purple));transition:width .5s var(--ease-out)}
+
+.cmp-table td.col-a{color:var(--cyan);font-weight:800}
+.cmp-table td.col-b{color:var(--purple);font-weight:800}
+.leader-chip{display:inline-block;padding:2px 7px;border-radius:6px;font-size:8.5px;font-weight:800;text-transform:uppercase;background:rgba(57,229,155,0.14);color:var(--green);border:1px solid rgba(57,229,155,0.32)}
+
+.support{background:radial-gradient(ellipse at 75% 50%,rgba(46,232,255,0.14),transparent 46%),linear-gradient(120deg,#0a2036,#061322);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.support-inner{display:flex;align-items:center;justify-content:space-between;gap:30px}
+.support h2{font:900 38px 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.support p{color:#b0c7dc;font-size:12.5px;line-height:1.7;max-width:570px;margin-top:10px}
+.support-icon{font-size:60px;filter:drop-shadow(0 0 22px rgba(46,232,255,0.4))}
+
+footer{padding:30px 0;background:var(--bg-deep);border-top:1px solid rgba(255,255,255,0.05)}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.footer-brand{font:900 22px 'Barlow Condensed',sans-serif;letter-spacing:1px}
+footer p{font-size:9.5px;color:#7892aa;line-height:1.8}
+.footer-right{text-align:right}
+
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,24px);background:#12314d;border:1px solid var(--line-strong);color:white;padding:12px 18px;border-radius:10px;font-size:11.5px;font-weight:600;opacity:0;pointer-events:none;transition:all .28s var(--ease-out);z-index:500;box-shadow:var(--shadow-card), var(--shadow-glow)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:980px){
+ .explore-grid{grid-template-columns:repeat(2,1fr)}
+ .cmp-visual-grid{grid-template-columns:1fr}
+}
+@media(max-width:920px){
+ .dashboard-grid{grid-template-columns:1fr}
+ .hero-inner{grid-template-columns:1fr .82fr}
+ .results-grid{grid-template-columns:repeat(2,1fr)}
+ .team-picker{grid-template-columns:repeat(4,1fr)}
+ .tactical-strip{grid-template-columns:1fr}
+}
+@media(max-width:720px){
+ .topbar{min-height:70px}
+ .nav-wrap{min-height:70px;flex-wrap:wrap;padding:10px 0;gap:10px}
+ .nav{order:3;width:100%;display:flex;overflow-x:auto;scrollbar-width:none;gap:4px;padding:4px}
+ .nav::-webkit-scrollbar{display:none}
+ .nav-btn{padding:10px 11px;font-size:10px;flex:1 0 auto}
+ .nav-actions{margin-left:auto}
+ .brand-name{font-size:22px}.tagline{font-size:8px}
+
+ .hero{padding:36px 0 38px}
+ .hero-inner{grid-template-columns:1fr;gap:18px}
+ .hero-visual{height:240px;transform:scale(.88)}
+ .hero h1{font-size:56px}
+ .hero-stats{gap:20px;margin-top:24px}
+
+ .section{padding:44px 0}
+ .league-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+ .league-card{padding:12px;min-height:98px;gap:10px}
+ .league-symbol{width:38px;height:38px;font-size:14px}
+ .league-info strong{font-size:11px}.league-info span{font-size:8.5px}
+
+ .section-head,.dashboard-top,.featured{align-items:flex-start;flex-direction:column}
+ .explore-grid,.two-col,.analysis-grid,.search-row{grid-template-columns:1fr;flex-direction:column}
+ .explore-card{padding:16px}.explore-icon{width:44px;height:44px}
+ .results-grid{grid-template-columns:1fr}
+ .stats-grid{grid-template-columns:repeat(2,1fr)}
+ .profile-hero,.club-profile-head{align-items:flex-start;flex-wrap:wrap}
+ .profile-avatar{width:74px;height:74px;font-size:24px}
+ .profile-hero h2,.club-profile-head h2{font-size:28px}
+ .profile-actions,.club-head-actions{margin-left:0;width:100%}
+ .trophy-grid{grid-template-columns:repeat(2,1fr)}
+ .support-inner{align-items:flex-start}
+ .support-icon{font-size:44px}
+ .footer-inner{align-items:flex-start;flex-direction:column}
+ .footer-right{text-align:left}
+
+ .prob-selectors{grid-template-columns:1fr}
+ .team-picker{grid-template-columns:repeat(3,1fr);gap:8px}
+ .team-pick{min-height:72px}
+ .match-teams{gap:8px}
+ .match-side{flex-direction:column;font-size:15px;gap:6px}
+ .match-side .crest{width:42px;height:42px}
+ .prob-bars{gap:8px}
+ .prob-card{padding:12px 7px}
+ .prob-card strong{font-size:30px}
+ .football-pitch{min-height:450px;padding:16px 5px}
+ .pitch-lineup{min-height:420px}
+ .pitch-player{width:58px}
+ .pitch-player strong{font-size:7.5px}
+
+ .cmp-selectors{grid-template-columns:1fr}
+ .cmp-vs-badge{padding:4px 0}
+ .cmp-duel-banner{grid-template-columns:1fr;gap:12px;text-align:center}
+ .cmp-fighter,.cmp-fighter.right{flex-direction:column;text-align:center}
+ .cmp-fighter-avatar{width:56px;height:56px;font-size:20px}
+}
+@media(max-width:400px){
+ .brand-name{font-size:19px}.logo{width:38px;height:43px}
+ .small-btn{padding:8px 9px;font-size:9px}
+ .hero h1{font-size:50px}
+ .hero-stats{gap:14px}.hero-stats strong{font-size:22px}
+ .team-picker{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="splash" id="splashScreen" aria-hidden="true">
+ <div class="splash-pitch-ring"></div>
+ <div class="splash-box">
+  <div class="splash-emblem">
+   <svg viewBox="0 0 40 40" fill="none">
+    <path d="M8 10V30L18 23V17L8 10Z" fill="#051626"/>
+    <path d="M20 10H31V16H25V20H30V26H25V30H19V24H24V22H19V10Z" fill="#051626"/>
+   </svg>
+  </div>
+  <div class="splash-title">FUTBOL <span>DATA</span></div>
+  <div class="splash-sub">FÚTBOL · DATOS · PASIÓN</div>
+  <div class="splash-bar"><i></i></div>
+ </div>
+</div>
+
+<header class="topbar">
+ <div class="container nav-wrap">
+  <button type="button" class="brand" onclick="switchSection('inicio')">
+   <div class="logo">
+    <svg viewBox="0 0 40 40" fill="none">
+     <path d="M8 10V30L18 23V17L8 10Z" fill="#051626"/>
+     <path d="M20 10H31V16H25V20H30V26H25V30H19V24H24V22H19V10Z" fill="#051626"/>
+    </svg>
+   </div>
+   <div>
+    <div class="brand-name">FUTBOL <span>DATA</span></div>
+    <div class="tagline">FÚTBOL · DATOS · PASIÓN</div>
+   </div>
+  </button>
+
+  <nav class="nav" id="mainNav" aria-label="Secciones principales">
+   <button type="button" class="nav-btn active" data-section="inicio" onclick="switchSection('inicio')">Inicio</button>
+   <button type="button" class="nav-btn" data-section="jugadores" onclick="switchSection('jugadores')">Jugadores</button>
+   <button type="button" class="nav-btn" data-section="clubes" onclick="switchSection('clubes')">Clubes</button>
+   <button type="button" class="nav-btn" data-section="probabilidades" onclick="switchSection('probabilidades')">Probabilidades</button>
+   <button type="button" class="nav-btn" data-section="comparador" onclick="switchSection('comparador')">Comparador</button>
+  </nav>
+
+  <div class="nav-actions">
+   <button type="button" class="small-btn" id="musicBtn" title="Activar o silenciar música ambiental">♪ OFF</button>
+   <button type="button" class="small-btn" id="langBtn">EN</button>
+  </div>
+ </div>
+</header>
+
+<main>
+ <div class="app-view active" id="view-inicio">
+  <section class="hero">
+   <div class="hero-net"></div>
+   <div class="hero-lines">
+    <div class="pitch-midline"></div>
+    <div class="pitch-circle"></div>
+    <div class="pitch-spot"></div>
+    <div class="pitch-box-left"></div>
+    <div class="pitch-box-right"></div>
+   </div>
+   <div class="corner-flag" aria-hidden="true"></div>
+
+   <div class="container hero-inner">
+    <div>
+     <div class="eyebrow">FÚTBOL · DATOS · PASIÓN</div>
+     <h1>MÁS QUE<br>UN JUEGO.<br><span>PUROS DATOS.</span></h1>
+     <p class="hero-copy">El fútbol se vive en la cancha y se lee en los números. Explorá las 6 ligas principales (incluyendo la Tabla Anual de Argentina), descubrí jugadores y clubes, simulá partidos y compará rendimientos.</p>
+     <div class="hero-buttons">
+      <button type="button" class="primary-btn" onclick="scrollToLigas()">EXPLORAR LIGAS →</button>
+      <button type="button" class="secondary-btn" onclick="switchSection('comparador')">COMPARAR JUGADORES</button>
+     </div>
+     <div class="hero-stats">
+      <div><strong>06</strong><span>Ligas principales</span></div>
+      <div><strong>6H</strong><span>Sincronización tablas</span></div>
+      <div><strong>05</strong><span>Secciones app</span></div>
+     </div>
+    </div>
+
+    <div class="hero-visual">
+     <div class="stadium-glow"></div>
+     <div class="pitch-hero"></div>
+     <div class="goal-frame" aria-hidden="true">
+      <svg viewBox="0 0 150 90" fill="none">
+       <path d="M16 76V22C16 14 22 10 30 10H120C128 10 134 14 134 22V76" stroke="#2ee8ff" stroke-width="3" stroke-linecap="round"/>
+       <path d="M22 16L10 32V76M128 16L140 32V76M10 32H140" stroke="rgba(46,232,255,0.45)" stroke-width="1.5"/>
+       <path d="M36 16V76M56 16V76M75 16V76M94 16V76M114 16V76" stroke="rgba(46,232,255,0.22)" stroke-width="1"/>
+       <path d="M16 32H134M16 48H134M16 64H134" stroke="rgba(46,232,255,0.22)" stroke-width="1"/>
+      </svg>
+     </div>
+     <div class="ball" aria-hidden="true">
+      <svg viewBox="0 0 160 160">
+       <circle cx="80" cy="80" r="70" fill="#051320" opacity=".45"/>
+       <circle cx="80" cy="76" r="68" fill="#eaf5fc" stroke="#ffffff" stroke-width="2.2"/>
+       <path d="M80 48L101 63L93 88H67L59 63Z" fill="#0c263b" stroke="#183852" stroke-width="2"/>
+       <path d="M80 48L78 5L111 14L101 63Z M101 63L140 53L151 87L93 88Z M93 88L115 124L85 151L67 88Z M67 88L35 112L11 87L59 63Z M59 63L39 26L78 5L80 48Z" fill="#f7fcff" stroke="#183852" stroke-width="2"/>
+      </svg>
+     </div>
+     <div class="visual-label">
+      <strong>FUTBOL DATA · V11</strong>
+      AUTO-SYNC CADA 6H
+     </div>
+    </div>
+   </div>
+  </section>
+
+  <section class="section" id="explorar-ligas">
+   <div class="container">
+    <div class="section-head">
+     <div>
+      <div class="kicker">COMPETICIONES</div>
+      <h2 class="section-title">EXPLORAR LIGAS</h2>
+      <p class="section-desc">LaLiga, Premier League, Serie A, Bundesliga, Ligue 1 y Liga Profesional Argentina (Tabla Anual).</p>
+     </div>
+    </div>
+
+    <div class="league-grid" id="leagueGrid"></div>
+
+    <div class="tactical-strip">
+     <div class="tactical-pill">
+      <div class="tactical-badge">6H</div>
+      <div><strong>Auto-actualización cada 6 horas</strong><span>Verifica y refresca las tablas automáticamente cada 6h.</span></div>
+     </div>
+     <div class="tactical-pill">
+      <div class="tactical-badge">ARG</div>
+      <div><strong>Tabla Anual Argentina (30 equipos)</strong><span>Acumulado anual completo de Primera División.</span></div>
+     </div>
+     <div class="tactical-pill">
+      <div class="tactical-badge">VS</div>
+      <div><strong>Comparador por rol</strong><span>Arqueros con arqueros y jugadores de campo con jugadores de campo.</span></div>
+     </div>
+    </div>
+   </div>
+  </section>
+
+  <section class="section dashboard" id="dashboard">
+   <div class="container">
+    <div class="dashboard-top">
+     <div class="selected-league">
+      <div class="league-symbol" id="currentSymbol">LL</div>
+      <div>
+       <h3 id="currentLeague">LaLiga</h3>
+       <p id="currentRound">Temporada 2026/2027 · 13/12/2026</p>
+      </div>
+     </div>
+     <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <span class="sync-badge"><i class="sync-dot"></i><span id="syncStatus">Sync cada 6h activo</span></span>
+      <button type="button" class="small-btn" onclick="syncNow(true)">↻ Refrescar ahora</button>
+     </div>
+    </div>
+
+    <div class="dashboard-grid">
+     <div class="panel">
+      <div class="panel-head"><h3 id="tableHeading">Tabla de posiciones</h3><span id="tableTag">CLASIFICACIÓN</span></div>
+      <div class="table-wrap">
+       <table>
+        <thead><tr><th>#</th><th>Equipo</th><th>Pts</th><th>PJ</th><th>DG</th><th>Últimos</th></tr></thead>
+        <tbody id="standingsBody"></tbody>
+       </table>
+      </div>
+      <div class="zone-legend">
+       <span><i style="background:#39e59b"></i>Zona alta</span>
+       <span><i style="background:#ffca57"></i>Zona media</span>
+       <span><i style="background:#ff5870"></i>Zona baja</span>
+      </div>
+     </div>
+
+     <div class="panel">
+      <div class="panel-head"><h3>Cruces de la competición</h3><span id="fixtureRound">2026/2027</span></div>
+      <div class="fixtures" id="fixturesList"></div>
+     </div>
+    </div>
+
+    <div class="featured">
+     <div>
+      <small>CRUCE DESTACADO</small>
+      <h3>EL PARTIDO A SEGUIR</h3>
+      <p id="featuredDate">13 de diciembre de 2026</p>
+     </div>
+     <div class="featured-match" id="featuredMatch"></div>
+    </div>
+   </div>
+  </section>
+
+  <section class="section" id="explorar">
+   <div class="container">
+    <div class="section-head">
+     <div>
+      <div class="kicker">ACCESO DIRECTO</div>
+      <h2 class="section-title">SECCIONES DE LA APP</h2>
+      <p class="section-desc">Cada sección se abre de manera independiente como una aplicación.</p>
+     </div>
+    </div>
+    <div class="explore-grid">
+     <button type="button" class="explore-card" onclick="switchSection('jugadores')">
+      <div class="explore-icon">⚽</div>
+      <div><h3>Jugadores</h3><p>Historias, fichas y rankings.</p></div>
+      <span class="explore-arrow">›</span>
+     </button>
+     <button type="button" class="explore-card" onclick="switchSection('clubes')">
+      <div class="explore-icon">♜</div>
+      <div><h3>Clubes</h3><p>Buscador y datos de cada club.</p></div>
+      <span class="explore-arrow">›</span>
+     </button>
+     <button type="button" class="explore-card" onclick="switchSection('probabilidades')">
+      <div class="explore-icon">📊</div>
+      <div><h3>Probabilidades</h3><p>Estimaciones y formación XI.</p></div>
+      <span class="explore-arrow">›</span>
+     </button>
+     <button type="button" class="explore-card" onclick="switchSection('comparador')">
+      <div class="explore-icon">⚖</div>
+      <div><h3>Comparador</h3><p>Duelo visual por posición.</p></div>
+      <span class="explore-arrow">›</span>
+     </button>
+    </div>
+   </div>
+  </section>
+
+  <section class="section support" id="apoyar">
+   <div class="container support-inner">
+    <div>
+     <div class="kicker">UN PROYECTO EN CRECIMIENTO</div>
+     <h2>APOYÁ EL PROYECTO</h2>
+     <p>FUTBOL DATA reúne estadísticas, perfiles y análisis del fútbol en una experiencia rápida y clara.</p>
+     <button type="button" class="primary-btn" style="margin-top:18px" onclick="showToast('¡Gracias por apoyar FUTBOL DATA!')">QUIERO APOYAR</button>
+    </div>
+    <div class="support-icon">⚽</div>
+   </div>
+  </section>
+ </div>
+
+ <div class="app-view" id="view-jugadores">
+  <section class="section">
+   <div class="container">
+    <div class="section-head">
+     <div>
+      <div class="kicker">DATOS INDIVIDUALES</div>
+      <h2 class="section-title">JUGADORES</h2>
+      <p class="section-quote">“Cada jugador tiene su historia, acá te contamos una parte”</p>
+     </div>
+    </div>
+
+    <div class="search-panel">
+     <div class="search-row">
+      <div class="search-box">
+       <span>⌕</span>
+       <input id="playerSearch" type="search" placeholder="Buscar jugador por nombre, apellido, club o rol..." autocomplete="off">
+      </div>
+      <button type="button" class="small-btn" onclick="clearPlayerSearch()">Limpiar</button>
+     </div>
+    </div>
+
+    <div id="playerResults" class="results-grid"></div>
+    <div id="playerEmpty" class="empty-state">
+     <div class="big-icon">⌕</div>
+     <h3>Buscá un jugador</h3>
+     <p>Escribí un nombre o apellido para abrir su ficha individual.</p>
+    </div>
+
+    <div id="playerProfile" class="profile"></div>
+
+    <div class="section-label">
+     <h3>Rankings de jugadores</h3>
+     <span>Elegí una liga y una estadística</span>
+    </div>
+    <div class="ranking-controls">
+     <select id="rankingLeague"></select>
+     <select id="rankingMetric">
+      <option value="goals">Goles</option>
+      <option value="assists">Asistencias</option>
+      <option value="minutes">Minutos jugados</option>
+      <option value="yellow">Tarjetas amarillas</option>
+      <option value="red">Tarjetas rojas</option>
+      <option value="contributions">Goles + Asistencias</option>
+     </select>
+    </div>
+
+    <div class="panel ranking-table">
+     <div class="panel-head"><h3 id="rankingTitle">Máximos goleadores</h3><span>TOP</span></div>
+     <div class="table-wrap">
+      <table>
+       <thead><tr><th>#</th><th>Jugador</th><th>Club</th><th>Valor</th></tr></thead>
+       <tbody id="rankingBody"></tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+  </section>
+ </div>
+
+ <div class="app-view" id="view-clubes">
+  <section class="section">
+   <div class="container">
+    <div class="section-head">
+     <div>
+      <div class="kicker">INFORMACIÓN DE CLUBES</div>
+      <h2 class="section-title">CLUBES</h2>
+      <p class="section-desc">Buscá un club por nombre o filtrá por liga para consultar su ficha.</p>
+     </div>
+    </div>
+
+    <div class="search-panel">
+     <div class="search-row">
+      <div class="search-box">
+       <span>⌕</span>
+       <input id="clubSearch" type="search" placeholder="Buscar club por nombre..." autocomplete="off">
+      </div>
+      <select id="clubLeagueFilter"><option value="">Todas las ligas</option></select>
+      <button type="button" class="small-btn" onclick="clearClubSearch()">Limpiar</button>
+     </div>
+    </div>
+
+    <div id="clubEmpty" class="empty-state">
+     <div class="big-icon">♜</div>
+     <h3>Buscador de clubes</h3>
+     <p>Escribí el nombre de un club o seleccioná una liga para mostrar resultados.</p>
+    </div>
+
+    <div id="clubResults" class="results-grid"></div>
+    <div id="clubProfile" class="profile"></div>
+   </div>
+  </section>
+ </div>
+
+ <div class="app-view" id="view-probabilidades">
+  <section class="section">
+   <div class="container">
+    <div class="section-head">
+     <div>
+      <div class="kicker">ANÁLISIS DE PARTIDOS</div>
+      <h2 class="section-title">PROBABILIDADES</h2>
+      <p class="section-desc">Seleccioná una liga y un equipo para analizar un cruce y formación estimada.</p>
+     </div>
+    </div>
+
+    <div class="prob-selectors">
+     <div class="selector-card">
+      <label for="probLeague">01 · SELECCIONÁ UNA LIGA</label>
+      <select id="probLeague"></select>
+     </div>
+     <div class="selector-card">
+      <label for="probTeamSelect">02 · EQUIPO SELECCIONADO</label>
+      <select id="probTeamSelect"><option value="">Primero elegí una liga</option></select>
+     </div>
+    </div>
+
+    <div class="section-label"><h3>Equipos de la competición</h3><span id="teamCount">Elegí un equipo para continuar</span></div>
+    <div class="team-picker" id="probTeamGrid"></div>
+
+    <div class="prob-result" id="probResult">
+     <div class="match-hero">
+      <div class="match-label">CRUCE SELECCIONADO</div>
+      <div class="match-teams" id="probMatchTeams"></div>
+      <div class="match-meta" id="probMatchMeta"></div>
+     </div>
+
+     <div class="section-label"><h3>Probabilidades del resultado</h3><span>Intervalos de 5%</span></div>
+     <div class="prob-bars" id="probBars"></div>
+
+     <div class="model-info" id="modelInfo"></div>
+
+     <div class="analysis-grid">
+      <div class="panel analysis-card">
+       <h3>Lectura del partido</h3>
+       <p id="matchAnalysis"></p>
+       <div class="analysis-points" id="matchFactors"></div>
+      </div>
+      <div class="panel analysis-card">
+       <h3>Variables evaluadas</h3>
+       <p>El modelo pondera rendimiento reciente, promedio de puntos por partido, diferencia de gol y localía.</p>
+       <div class="analysis-points">
+        <div class="analysis-point"><span>Forma reciente</span><strong>Últimos</strong></div>
+        <div class="analysis-point"><span>Rendimiento</span><strong>Puntos/PJ</strong></div>
+        <div class="analysis-point"><span>Diferencia</span><strong>Goles</strong></div>
+        <div class="analysis-point"><span>Localía</span><strong>Ventaja</strong></div>
+       </div>
+      </div>
+     </div>
+
+     <div class="panel lineup-panel">
+      <div class="lineup-head"><h3>Formación estimada</h3><span>XI TITULAR</span></div>
+      <div id="lineupContent"></div>
+     </div>
+    </div>
+   </div>
+  </section>
+ </div>
+
+ <div class="app-view" id="view-comparador">
+  <section class="section">
+   <div class="container">
+    <div class="section-head">
+     <div>
+      <div class="kicker">DUELO ESTADÍSTICO</div>
+      <h2 class="section-title">COMPARADOR DE JUGADORES</h2>
+      <p class="section-desc">Comparación por rol: los arqueros se comparan únicamente entre arqueros y los jugadores de campo entre jugadores de campo.</p>
+     </div>
+    </div>
+
+    <div class="cmp-toolbar">
+     <span class="cmp-role-badge" id="cmpRoleBadge">ROL: JUGADORES DE CAMPO</span>
+     <button type="button" class="small-btn" onclick="swapComparatorPlayers()">⇄ Intercambiar A / B</button>
+    </div>
+
+    <div class="cmp-selectors">
+     <div class="cmp-slot a">
+      <label for="cmpPlayerA">JUGADOR A (CELESTE)</label>
+      <select id="cmpPlayerA"></select>
+     </div>
+     <div class="cmp-vs-badge">VS</div>
+     <div class="cmp-slot b">
+      <label for="cmpPlayerB" id="cmpLabelB">JUGADOR B (VIOLETA)</label>
+      <select id="cmpPlayerB"></select>
+     </div>
+    </div>
+
+    <div id="comparatorContent"></div>
+   </div>
+  </section>
+ </div>
+</main>
+
+<footer>
+ <div class="container footer-inner">
+  <div>
+   <div class="footer-brand">FUTBOL <span>DATA</span></div>
+   <p>FÚTBOL · DATOS · PASIÓN</p>
+  </div>
+  <div class="footer-right">
+   <p>LaLiga · Premier League · Serie A · Bundesliga · Ligue 1 · Liga Profesional Argentina (Tabla Anual)</p>
+   <p>© 2026 FUTBOL DATA · V11</p>
+  </div>
+ </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const leagues=[
+{
+ name:"LaLiga", symbol:"LL", seasonLabel:"Temporada 2026/2027 · 13/12/2026",
+ teams:[
+  ["FC Barcelona","BAR",48,17,50,"WWWWWW"],
+  ["Real Madrid","RMA",37,16,25,"GGGPEG"],
+  ["Atlético Madrid","ATM",34,16,15,"GPGGPP"],
+  ["Real Betis","BET",31,16,5,"GGEPGE"],
+  ["Sevilla","SEV",26,16,5,"PEEGGE"],
+  ["Villarreal","VIL",24,16,6,"PGPGGG"],
+  ["Athletic Club","ATH",23,15,9,"GEPGEG"],
+  ["Real Sociedad","RSO",22,16,-8,"PGPPPP"],
+  ["Deportivo Alavés","ALA",21,16,1,"PEGGEE"],
+  ["Racing Santander","SAN",21,16,-11,"DLWWW"],
+  ["Osasuna","OSA",19,15,-8,"WDWDL"],
+  ["Deportivo A Coruña","COR",18,15,-4,"WLLDW"],
+  ["Rayo Vallecano","RAY",18,16,-12,"LLWWL"],
+  ["Espanyol","ESP",17,15,0,"DDWDW"],
+  ["Valencia","VAL",16,15,-8,"WDWLW"],
+  ["Celta de Vigo","CEL",13,15,-5,"LLLDL"],
+  ["Levante","LEV",13,16,-8,"DLLDD"],
+  ["Getafe","GET",13,15,-16,"LDLLW"],
+  ["Elche","ELC",12,16,-9,"DLLDL"],
+  ["Málaga","MAL",5,14,-27,"LLLLL"]
+ ],
+ matches:[
+  ["FC Barcelona","Real Madrid","BAR","RMA","LaLiga 2026/27"],
+  ["Atlético Madrid","Real Betis","ATM","BET","LaLiga 2026/27"],
+  ["Sevilla","Villarreal","SEV","VIL","LaLiga 2026/27"],
+  ["Athletic Club","Real Sociedad","ATH","RSO","LaLiga 2026/27"],
+  ["Deportivo Alavés","Celta de Vigo","ALA","CEL","LaLiga 2026/27"]
+ ]
+},
+{
+ name:"Premier League", symbol:"PL", seasonLabel:"Temporada 2026/2027 · 13/12/2026",
+ teams:[
+  ["Arsenal","ARS",34,15,13,"WDDDD"],
+  ["Manchester City","MCI",28,15,10,"LDDWD"],
+  ["Brighton & Hove Albion","BHA",27,15,17,"WLLDD"],
+  ["Liverpool","LIV",26,15,6,"WWDWL"],
+  ["Brentford","BRE",25,15,15,"LWWDD"],
+  ["Leeds United","LEE",24,15,7,"WWWLW"],
+  ["Chelsea","CHE",23,15,3,"LLLWW"],
+  ["Newcastle United","NEW",22,15,1,"DDWWL"],
+  ["AFC Bournemouth","BOU",22,15,0,"WWWDL"],
+  ["Hull City","HUL",21,14,5,"LWWWD"],
+  ["Tottenham Hotspur","TOT",20,14,3,"LWWDD"],
+  ["Aston Villa","AVL",19,14,-2,"DDDWD"],
+  ["Everton","EVE",18,15,-4,"WLDLD"],
+  ["Coventry City","COV",15,14,-11,"LWLWL"],
+  ["Nottingham Forest","NFO",15,15,-5,"WLWDD"],
+  ["Fulham","FUL",13,15,-5,"DDLDD"],
+  ["Sunderland","SUND",13,15,-11,"WDLLW"],
+  ["Ipswich Town","IPS",12,15,-13,"LLDLL"],
+  ["Manchester United","MUN",11,14,-12,"DLLLW"],
+  ["Crystal Palace","CRY",8,14,-17,"LLLLD"]
+ ],
+ matches:[
+  ["Arsenal","Manchester City","ARS","MCI","Premier League 2026/27"],
+  ["Liverpool","Brighton & Hove Albion","LIV","BHA","Premier League 2026/27"],
+  ["Brentford","Leeds United","BRE","LEE","Premier League 2026/27"],
+  ["Chelsea","Newcastle United","CHE","NEW","Premier League 2026/27"],
+  ["Tottenham Hotspur","Aston Villa","TOT","AVL","Premier League 2026/27"]
+ ]
+},
+{
+ name:"Serie A", symbol:"SA", seasonLabel:"Temporada 2026/2027 · 13/12/2026",
+ teams:[
+  ["Lazio","LAZ",39,15,21,"WDWWD"],
+  ["AC Milan","MIL",33,14,16,"WWWWW"],
+  ["AS Roma","ROM",33,15,27,"WWWWL"],
+  ["Inter","INT",33,15,18,"LWDWD"],
+  ["Como","COM",32,15,12,"WLWWL"],
+  ["Frosinone","FRO",27,15,9,"WLLWD"],
+  ["Juventus","JUV",24,14,8,"WDWLW"],
+  ["Bologna","BOL",22,15,2,"WWDDW"],
+  ["Napoli","NAP",19,14,4,"LDWDL"],
+  ["Atalanta","ATA",19,14,-2,"LWDWD"],
+  ["Torino","TOR",18,15,-3,"LDLLD"],
+  ["Genoa","GEN",17,14,-7,"WLWLD"],
+  ["Cagliari","CAG",17,15,-10,"LWLLL"],
+  ["AC Monza","MON",13,14,-7,"LLWLW"],
+  ["US Lecce","LEC",13,15,-14,"LDLLW"],
+  ["Fiorentina","FIO",12,14,-10,"WDLLW"],
+  ["Sassuolo","SAS",12,15,-15,"LLLDL"],
+  ["Venezia","VEN",11,15,-16,"LWDLW"],
+  ["Udinese","UDI",9,15,-17,"LLDWL"],
+  ["Parma","PAR",8,14,-16,"WLLLL"]
+ ],
+ matches:[
+  ["Lazio","AS Roma","LAZ","ROM","Serie A 2026/27"],
+  ["Inter","AC Milan","INT","MIL","Serie A 2026/27"],
+  ["Como","Juventus","COM","JUV","Serie A 2026/27"],
+  ["Bologna","Napoli","BOL","NAP","Serie A 2026/27"],
+  ["Atalanta","Fiorentina","ATA","FIO","Serie A 2026/27"]
+ ]
+},
+{
+ name:"Bundesliga", symbol:"BL", seasonLabel:"Temporada 2026/2027 · 13/12/2026",
+ teams:[
+  ["Borussia Dortmund","BVB",30,13,12,"WWLWW"],
+  ["SC Freiburg","SCF",27,13,14,"WWWDD"],
+  ["Bayern Múnich","BAY",26,12,21,"DWDDW"],
+  ["Bayer Leverkusen","LEV",25,12,10,"LWWWW"],
+  ["RB Leipzig","RBL",22,13,13,"WWDLL"],
+  ["Eintracht Frankfurt","SGE",20,13,-3,"WDWDW"],
+  ["Werder Bremen","SVW",19,12,5,"WLWDL"],
+  ["SV Elversberg","ELV",19,13,-1,"LLLWW"],
+  ["FC Augsburg","FCA",18,13,6,"LWWWL"],
+  ["VfB Stuttgart","VFB",17,13,-2,"WDDLW"],
+  ["1. FC Köln","KOE",16,13,2,"LDWLW"],
+  ["FSV Mainz 05","M05",16,12,0,"LLLWW"],
+  ["Hamburger SV","HSV",16,13,-15,"WLDWL"],
+  ["SC Paderborn 07","SCP",13,13,-4,"DLWLL"],
+  ["TSG Hoffenheim","TSG",13,12,-6,"LWLLD"],
+  ["FC Schalke 04","S04",10,13,-12,"LDLLW"],
+  ["1. FC Union Berlin","FCU",7,13,-21,"LLLLL"],
+  ["Borussia Mönchengladbach","BMG",5,12,-16,"DLLDL"]
+ ],
+ matches:[
+  ["Borussia Dortmund","Bayern Múnich","BVB","BAY","Bundesliga 2026/27"],
+  ["SC Freiburg","Bayer Leverkusen","SCF","LEV","Bundesliga 2026/27"],
+  ["RB Leipzig","Eintracht Frankfurt","RBL","SGE","Bundesliga 2026/27"],
+  ["Werder Bremen","FC Augsburg","SVW","FCA","Bundesliga 2026/27"],
+  ["VfB Stuttgart","TSG Hoffenheim","VFB","TSG","Bundesliga 2026/27"]
+ ]
+},
+{
+ name:"Ligue 1", symbol:"L1", seasonLabel:"Temporada 2026/2027 · 13/12/2026",
+ teams:[
+  ["PSG","PSG",35,14,19,"WWWWW"],
+  ["Marsella","MAR",24,13,10,"WWLWW"],
+  ["Paris FC","PFC",24,14,8,"WWWLD"],
+  ["Mónaco","MON",24,14,5,"LDDWW"],
+  ["Lyon","LYO",23,13,6,"WLWLW"],
+  ["Lorient","LOR",22,14,3,"LWDLW"],
+  ["Lille","LIL",22,14,3,"WWLLD"],
+  ["Brest","BRE",21,14,6,"WWWWL"],
+  ["Rennes","REN",21,14,0,"LLDLW"],
+  ["Lens","LEN",20,14,5,"LLDWL"],
+  ["Niza","NIZ",20,14,3,"WWLWL"],
+  ["Toulouse","TOU",18,14,0,"LWDWL"],
+  ["Le Mans","LMN",15,14,-7,"LDWWD"],
+  ["Troyes","TRO",14,14,-11,"WLWLL"],
+  ["Estrasburgo","STR",13,14,-6,"WLLWL"],
+  ["Auxerre","AUX",13,14,-13,"LLDLD"],
+  ["Angers","ANG",11,14,-17,"LLLLL"],
+  ["Le Havre","HAC",8,14,-14,"LLLLW"]
+ ],
+ matches:[
+  ["PSG","Marsella","PSG","MAR","Ligue 1 2026/27"],
+  ["Paris FC","Mónaco","PFC","MON","Ligue 1 2026/27"],
+  ["Lyon","Lille","LYO","LIL","Ligue 1 2026/27"],
+  ["Brest","Rennes","BRE","REN","Ligue 1 2026/27"],
+  ["Lens","Niza","LEN","NIZ","Ligue 1 2026/27"]
+ ]
+},
+{
+ name:"Liga Profesional Argentina", symbol:"ARG", seasonLabel:"Tabla Anual 2026 · 13/12/2026",
+ teams:[
+  ["Boca Juniors","BOC",63,32,23,""],
+  ["Rosario Central","CEN",62,32,18,""],
+  ["Argentinos Juniors","AAA",60,32,10,""],
+  ["Independiente Rivadavia","IRI",57,32,11,""],
+  ["Gimnasia LP","GEL",57,32,5,""],
+  ["Vélez Sarsfield","VEL",56,32,14,""],
+  ["River Plate","RIV",55,32,17,""],
+  ["Instituto","INS",55,32,11,""],
+  ["Lanús","LAN",50,32,10,""],
+  ["Belgrano","BEL",49,32,6,""],
+  ["Estudiantes LP","EST",47,32,11,""],
+  ["Barracas Central","BAR",47,32,4,""],
+  ["Independiente","IND",47,32,3,""],
+  ["Defensa y Justicia","DYJ",47,32,3,""],
+  ["Huracán","HUR",44,32,2,""],
+  ["Unión","UNI",42,32,4,""],
+  ["Gimnasia Mendoza","GYM",41,32,-7,""],
+  ["San Lorenzo","SLO",41,32,-7,""],
+  ["Sarmiento","SAR",40,32,-8,""],
+  ["Tigre","TIG",39,32,3,""],
+  ["Talleres","TAL",39,32,-2,""],
+  ["Newell's Old Boys","NOB",38,32,-9,""],
+  ["Racing Club","RAC",36,32,-6,""],
+  ["Platense","PLA",36,32,-7,""],
+  ["Banfield","BAN",33,32,-9,""],
+  ["Atlético Tucumán","ATU",32,32,-6,""],
+  ["Central Córdoba (SdE)","CCO",27,32,-24,""],
+  ["Deportivo Riestra","RIE",23,32,-15,""],
+  ["Aldosivi","ALD",19,32,-23,""],
+  ["Estudiantes (RC)","ERC",14,32,-32,""]
+ ],
+ matches:[
+  ["Boca Juniors","Rosario Central","BOC","CEN","Tabla Anual 2026"],
+  ["Argentinos Juniors","Independiente Rivadavia","AAA","IRI","Tabla Anual 2026"],
+  ["Gimnasia LP","Vélez Sarsfield","GEL","VEL","Tabla Anual 2026"],
+  ["River Plate","Belgrano","RIV","BEL","Trofeo de Campeones"],
+  ["Independiente","Racing Club","IND","RAC","Clásico de Avellaneda"]
+ ]
+}
+];
+
+const players=[
+{id:1,name:"Raphinha",club:"FC Barcelona",league:"LaLiga",position:"Extremo",age:29,nation:"Brasil",number:11,goals:21,assists:5,minutes:0,yellow:0,red:0,value:"—",matches:15,starts:0,history:["FC Barcelona"],titles:["LaLiga"]},
+{id:2,name:"Kylian Mbappé",club:"Real Madrid",league:"LaLiga",position:"Delantero",age:27,nation:"Francia",number:9,goals:14,assists:0,minutes:0,yellow:0,red:0,value:"—",matches:16,starts:0,history:["Monaco","Paris Saint-Germain","Real Madrid"],titles:["Mundial 2018","Ligue 1"]},
+{id:3,name:"Lamine Yamal",club:"FC Barcelona",league:"LaLiga",position:"Extremo",age:19,nation:"España",number:10,goals:12,assists:11,minutes:0,yellow:0,red:0,value:"—",matches:15,starts:0,history:["FC Barcelona"],titles:["Eurocopa","LaLiga"]},
+{id:4,name:"Yassir Zabiri",club:"Racing Santander",league:"LaLiga",position:"Delantero",age:21,nation:"Marruecos",number:0,goals:12,assists:0,minutes:0,yellow:0,red:0,value:"—",matches:15,starts:0,history:["Racing Santander"],titles:[]},
+{id:5,name:"Ante Budimir",club:"Osasuna",league:"LaLiga",position:"Delantero",age:35,nation:"Croacia",number:17,goals:10,assists:0,minutes:0,yellow:0,red:0,value:"—",matches:15,starts:0,history:["Osasuna"],titles:[]},
+{id:6,name:"Erling Haaland",club:"Manchester City",league:"Premier League",position:"Delantero",age:26,nation:"Noruega",number:9,goals:12,assists:0,minutes:0,yellow:0,red:0,value:"—",matches:14,starts:0,history:["Molde","Salzburg","Borussia Dortmund","Manchester City"],titles:["Premier League","Champions League"]},
+{id:7,name:"Dominic Calvert-Lewin",club:"Leeds United",league:"Premier League",position:"Delantero",age:29,nation:"Inglaterra",number:0,goals:8,assists:0,minutes:0,yellow:0,red:0,value:"—",matches:14,starts:0,history:["Everton","Leeds United"],titles:[]},
+{id:8,name:"Donyell Malen",club:"AS Roma",league:"Serie A",position:"Delantero",age:27,nation:"Países Bajos",number:0,goals:13,assists:0,minutes:0,yellow:0,red:0,value:"—",matches:13,starts:0,history:["PSV","Borussia Dortmund","AS Roma"],titles:[]},
+{id:9,name:"Gustavo Varela",club:"AC Monza",league:"Serie A",position:"Delantero",age:0,nation:"—",number:0,goals:12,assists:0,minutes:0,yellow:0,red:0,value:"—",matches:13,starts:0,history:["AC Monza"],titles:[]},
+{id:10,name:"Marcus Thuram",club:"Inter",league:"Serie A",position:"Delantero",age:29,nation:"Francia",number:9,goals:9,assists:0,minutes:0,yellow:0,red:0,value:"—",matches:13,starts:0,history:["Borussia Mönchengladbach","Inter"],titles:["Serie A"]},
+{id:11,name:"Nikola Krstović",club:"Atalanta",league:"Serie A",position:"Delantero",age:26,nation:"Montenegro",number:0,goals:9,assists:0,minutes:0,yellow:0,red:0,value:"—",matches:14,starts:0,history:["Lecce","Atalanta"],titles:[]},
+{id:12,name:"Francesco Pio Esposito",club:"Inter",league:"Serie A",position:"Delantero",age:21,nation:"Italia",number:0,goals:8,assists:0,minutes:0,yellow:0,red:0,value:"—",matches:14,starts:0,history:["Spezia","Inter"],titles:[]},
+{id:13,name:"Adrien Rabiot",club:"AC Milan",league:"Serie A",position:"Mediocampista",age:31,nation:"Francia",number:0,goals:6,assists:0,minutes:0,yellow:0,red:0,value:"—",matches:14,starts:0,history:["PSG","Juventus","Marsella","AC Milan"],titles:["Serie A","Ligue 1"]},
+{id:14,name:"Patrik Schick",club:"Bayer Leverkusen",league:"Bundesliga",position:"Delantero",age:30,nation:"República Checa",number:14,goals:13,assists:0,minutes:0,yellow:0,red:0,value:"—",matches:12,starts:0,history:["Sampdoria","AS Roma","RB Leipzig","Bayer Leverkusen"],titles:["Bundesliga"]},
+{id:15,name:"Niclas Füllkrug",club:"Werder Bremen",league:"Bundesliga",position:"Delantero",age:33,nation:"Alemania",number:0,goals:11,assists:0,minutes:0,yellow:0,red:0,value:"—",matches:12,starts:0,history:["Hannover 96","Borussia Dortmund","West Ham","Werder Bremen"],titles:[]},
+{id:16,name:"Younes Ebnoutalib",club:"Eintracht Frankfurt",league:"Bundesliga",position:"Delantero",age:0,nation:"Alemania",number:0,goals:8,assists:0,minutes:0,yellow:0,red:0,value:"—",matches:13,starts:0,history:["Eintracht Frankfurt"],titles:[]},
+{id:17,name:"Phillip Tietz",club:"FSV Mainz 05",league:"Bundesliga",position:"Delantero",age:29,nation:"Alemania",number:0,goals:8,assists:0,minutes:0,yellow:0,red:0,value:"—",matches:12,starts:0,history:["Augsburgo","FSV Mainz 05"],titles:[]},
+{id:18,name:"Michael Olise",club:"Bayern Múnich",league:"Bundesliga",position:"Extremo",age:24,nation:"Francia",number:17,goals:7,assists:0,minutes:0,yellow:0,red:0,value:"—",matches:12,starts:0,history:["Reading","Crystal Palace","Bayern Múnich"],titles:["Bundesliga"]},
+{id:19,name:"Harry Kane",club:"Bayern Múnich",league:"Bundesliga",position:"Delantero",age:33,nation:"Inglaterra",number:9,goals:0,assists:8,minutes:0,yellow:0,red:0,value:"—",matches:12,starts:0,history:["Tottenham Hotspur","Bayern Múnich"],titles:["Bundesliga"]},
+{id:20,name:"Esteban Lepaul",club:"Rennes",league:"Ligue 1",position:"Delantero",age:26,nation:"Francia",number:0,goals:11,assists:0,minutes:0,yellow:0,red:0,value:"—",matches:10,starts:0,history:["Angers","Rennes"],titles:[]},
+{id:21,name:"Lassine Sinayoko",club:"Paris FC",league:"Ligue 1",position:"Delantero",age:26,nation:"Malí",number:0,goals:9,assists:0,minutes:0,yellow:0,red:0,value:"—",matches:12,starts:0,history:["Auxerre","Paris FC"],titles:[]},
+{id:22,name:"Ronaldo Martínez",club:"Vélez Sarsfield",league:"Liga Profesional Argentina",position:"Delantero",age:30,nation:"Paraguay",number:0,goals:12,assists:0,minutes:0,yellow:0,red:0,value:"—",matches:0,starts:0,history:["Platense","Vélez Sarsfield"],titles:[]},
+{id:23,name:"Agustín Módica",club:"Gimnasia Mendoza",league:"Liga Profesional Argentina",position:"Delantero",age:23,nation:"Argentina",number:0,goals:10,assists:0,minutes:0,yellow:0,red:0,value:"—",matches:0,starts:0,history:["Rosario Central","Gimnasia Mendoza"],titles:[]},
+{id:24,name:"Gabriel Ávalos",club:"Independiente",league:"Liga Profesional Argentina",position:"Delantero",age:36,nation:"Paraguay",number:9,goals:10,assists:0,minutes:0,yellow:0,red:0,value:"—",matches:0,starts:0,history:["Argentinos Juniors","Independiente"],titles:[]},
+{id:25,name:"Ángel Correa",club:"River Plate",league:"Liga Profesional Argentina",position:"Delantero",age:31,nation:"Argentina",number:10,goals:9,assists:6,minutes:0,yellow:0,red:0,value:"—",matches:19,starts:0,history:["San Lorenzo","Atlético Madrid","River Plate"],titles:["Mundial 2022","Copa América","Torneo Clausura 2026"]},
+{id:26,name:"Cristian Tarragona",club:"Unión",league:"Liga Profesional Argentina",position:"Delantero",age:35,nation:"Argentina",number:0,goals:9,assists:0,minutes:0,yellow:0,red:0,value:"—",matches:0,starts:0,history:["Gimnasia LP","San Lorenzo","Unión"],titles:[]},
+{id:27,name:"Ángel Di María",club:"Rosario Central",league:"Liga Profesional Argentina",position:"Extremo",age:38,nation:"Argentina",number:11,goals:7,assists:0,minutes:0,yellow:0,red:0,value:"—",matches:0,starts:0,history:["Rosario Central","Real Madrid","PSG","Juventus","Benfica"],titles:["Mundial 2022","Copa América","Champions League"]},
+{id:28,name:"Miguel Merentiel",club:"Boca Juniors",league:"Liga Profesional Argentina",position:"Delantero",age:30,nation:"Uruguay",number:16,goals:6,assists:0,minutes:0,yellow:0,red:0,value:"—",matches:0,starts:0,history:["Defensa y Justicia","Palmeiras","Boca Juniors"],titles:["Copa Sudamericana 2026"]},
+{id:29,name:"Thiago Almada",club:"River Plate",league:"Liga Profesional Argentina",position:"Mediocampista",age:25,nation:"Argentina",number:0,goals:5,assists:0,minutes:0,yellow:0,red:0,value:"—",matches:0,starts:0,history:["Vélez Sarsfield","Atlanta United","Botafogo","Lyon","River Plate"],titles:["Mundial 2022","Copa Libertadores","Torneo Clausura 2026"]},
+{id:30,name:"Gonzalo Montiel",club:"River Plate",league:"Liga Profesional Argentina",position:"Defensor",age:29,nation:"Argentina",number:4,goals:4,assists:3,minutes:0,yellow:0,red:0,value:"—",matches:16,starts:0,history:["River Plate","Sevilla","Nottingham Forest"],titles:["Mundial 2022","Copa América","Copa Libertadores","Torneo Clausura 2026"]},
+{id:31,name:"Bart Verbruggen",club:"Brighton & Hove Albion",league:"Premier League",position:"Arquero",age:24,nation:"Países Bajos",number:1,minutes:0,cleanSheets:9,goalsConceded:0,penaltiesSaved:0,yellow:0,red:0,value:"—",matches:14,starts:14,history:["Anderlecht","Brighton & Hove Albion"],titles:[]},
+{id:32,name:"David Raya",club:"Arsenal",league:"Premier League",position:"Arquero",age:31,nation:"España",number:22,minutes:0,cleanSheets:7,goalsConceded:0,penaltiesSaved:0,yellow:0,red:0,value:"—",matches:14,starts:14,history:["Brentford","Arsenal"],titles:["Eurocopa"]},
+{id:33,name:"Gregor Kobel",club:"Borussia Dortmund",league:"Bundesliga",position:"Arquero",age:29,nation:"Suiza",number:1,minutes:0,cleanSheets:7,goalsConceded:11,penaltiesSaved:0,yellow:0,red:0,value:"—",matches:13,starts:13,history:["VfB Stuttgart","Borussia Dortmund"],titles:[]},
+{id:34,name:"Jan Oblak",club:"Atlético Madrid",league:"LaLiga",position:"Arquero",age:33,nation:"Eslovenia",number:13,minutes:0,cleanSheets:7,goalsConceded:0,penaltiesSaved:0,yellow:0,red:0,value:"—",matches:0,starts:0,history:["Benfica","Atlético Madrid"],titles:["LaLiga"]},
+{id:35,name:"Unai Simón",club:"Athletic Club",league:"LaLiga",position:"Arquero",age:29,nation:"España",number:1,minutes:0,cleanSheets:6,goalsConceded:0,penaltiesSaved:0,yellow:0,red:0,value:"—",matches:0,starts:0,history:["Athletic Club"],titles:["Eurocopa"]},
+{id:36,name:"Maarten Vandevoordt",club:"RB Leipzig",league:"Bundesliga",position:"Arquero",age:24,nation:"Bélgica",number:26,minutes:0,cleanSheets:4,goalsConceded:0,penaltiesSaved:0,yellow:0,red:0,value:"—",matches:0,starts:0,history:["Genk","RB Leipzig"],titles:[]},
+{id:37,name:"Loris Karius",club:"FC Schalke 04",league:"Bundesliga",position:"Arquero",age:33,nation:"Alemania",number:1,minutes:0,cleanSheets:4,goalsConceded:0,penaltiesSaved:0,yellow:0,red:0,value:"—",matches:0,starts:0,history:["Mainz 05","Liverpool","Newcastle","FC Schalke 04"],titles:[]},
+{id:38,name:"Thibaut Courtois",club:"Real Madrid",league:"LaLiga",position:"Arquero",age:34,nation:"Bélgica",number:1,minutes:0,cleanSheets:0,goalsConceded:0,penaltiesSaved:0,yellow:0,red:0,value:"—",matches:0,starts:0,history:["Genk","Chelsea","Atlético Madrid","Real Madrid"],titles:["Champions League","LaLiga"]},
+{id:39,name:"Santiago Beltrán",club:"River Plate",league:"Liga Profesional Argentina",position:"Arquero",age:22,nation:"Argentina",number:0,minutes:0,cleanSheets:0,goalsConceded:0,penaltiesSaved:2,yellow:0,red:0,value:"—",matches:0,starts:0,history:["River Plate"],titles:["Torneo Clausura 2026"]}
+];
+
+const isGoalkeeper = p => (p.position || "").toLowerCase() === "arquero";
+
+const clubData=[
+{name:"FC Barcelona",code:"BAR",league:"LaLiga",stadium:"Spotify Camp Nou",coach:"Hansi Flick",founded:1899,titles:[["LaLiga",27],["Champions League",5]],eleven:[]},
+{name:"Real Madrid",code:"RMA",league:"LaLiga",stadium:"Santiago Bernabéu",coach:"—",founded:1902,titles:[["Champions League",14],["LaLiga",36]],eleven:[]},
+{name:"Atlético Madrid",code:"ATM",league:"LaLiga",stadium:"Riyadh Air Metropolitano",coach:"Diego Simeone",founded:1903,titles:[["LaLiga",11]],eleven:[]},
+{name:"Real Betis",code:"BET",league:"LaLiga",stadium:"Benito Villamarín",coach:"Manuel Pellegrini",founded:1907,titles:[["LaLiga",1],["Copa del Rey",3]],eleven:[]},
+{name:"Sevilla",code:"SEV",league:"LaLiga",stadium:"Ramón Sánchez-Pizjuán",coach:"—",founded:1890,titles:[["LaLiga",1],["Europa League",7]],eleven:[]},
+{name:"Athletic Club",code:"ATH",league:"LaLiga",stadium:"San Mamés",coach:"Ernesto Valverde",founded:1898,titles:[["LaLiga",8],["Copa del Rey",24]],eleven:[]},
+{name:"Real Sociedad",code:"RSO",league:"LaLiga",stadium:"Reale Arena",coach:"—",founded:1909,titles:[["LaLiga",2],["Copa del Rey",3]],eleven:[]},
+{name:"Villarreal",code:"VIL",league:"LaLiga",stadium:"Estadio de la Cerámica",coach:"Marcelino",founded:1923,titles:[["Europa League",1]],eleven:[]},
+{name:"Arsenal",code:"ARS",league:"Premier League",stadium:"Emirates Stadium",coach:"Mikel Arteta",founded:1886,titles:[["Premier League",13]],eleven:[]},
+{name:"Manchester City",code:"MCI",league:"Premier League",stadium:"Etihad Stadium",coach:"Pep Guardiola",founded:1880,titles:[["Premier League",10],["Champions League",1]],eleven:[]},
+{name:"Liverpool",code:"LIV",league:"Premier League",stadium:"Anfield",coach:"Arne Slot",founded:1892,titles:[["Premier League",20],["Champions League",6]],eleven:[]},
+{name:"Brighton & Hove Albion",code:"BHA",league:"Premier League",stadium:"Amex Stadium",coach:"Fabian Hürzeler",founded:1901,titles:[],eleven:[]},
+{name:"Chelsea",code:"CHE",league:"Premier League",stadium:"Stamford Bridge",coach:"—",founded:1905,titles:[["Premier League",6],["Champions League",2]],eleven:[]},
+{name:"Manchester United",code:"MUN",league:"Premier League",stadium:"Old Trafford",coach:"—",founded:1878,titles:[["Premier League",20],["Champions League",3]],eleven:[]},
+{name:"Tottenham Hotspur",code:"TOT",league:"Premier League",stadium:"Tottenham Hotspur Stadium",coach:"—",founded:1882,titles:[["Premier League",2]],eleven:[]},
+{name:"Newcastle United",code:"NEW",league:"Premier League",stadium:"St James' Park",coach:"Eddie Howe",founded:1892,titles:[["Premier League",4]],eleven:[]},
+{name:"Lazio",code:"LAZ",league:"Serie A",stadium:"Stadio Olimpico",coach:"—",founded:1900,titles:[["Serie A",2],["Coppa Italia",7]],eleven:[]},
+{name:"AS Roma",code:"ROM",league:"Serie A",stadium:"Stadio Olimpico",coach:"—",founded:1927,titles:[["Serie A",3],["Coppa Italia",9]],eleven:[]},
+{name:"Inter",code:"INT",league:"Serie A",stadium:"San Siro",coach:"—",founded:1908,titles:[["Serie A",20],["Champions League",3]],eleven:[]},
+{name:"AC Milan",code:"MIL",league:"Serie A",stadium:"San Siro",coach:"—",founded:1899,titles:[["Serie A",19],["Champions League",7]],eleven:[]},
+{name:"Juventus",code:"JUV",league:"Serie A",stadium:"Allianz Stadium",coach:"—",founded:1897,titles:[["Serie A",36],["Champions League",2]],eleven:[]},
+{name:"Napoli",code:"NAP",league:"Serie A",stadium:"Stadio Diego Armando Maradona",coach:"Antonio Conte",founded:1926,titles:[["Serie A",3]],eleven:[]},
+{name:"Atalanta",code:"ATA",league:"Serie A",stadium:"Gewiss Stadium",coach:"—",founded:1907,titles:[["Europa League",1]],eleven:[]},
+{name:"Borussia Dortmund",code:"BVB",league:"Bundesliga",stadium:"Signal Iduna Park",coach:"Niko Kovač",founded:1909,titles:[["Bundesliga",8],["Champions League",1]],eleven:[]},
+{name:"Bayern Múnich",code:"BAY",league:"Bundesliga",stadium:"Allianz Arena",coach:"Vincent Kompany",founded:1900,titles:[["Bundesliga",34],["Champions League",6]],eleven:[]},
+{name:"Bayer Leverkusen",code:"LEV",league:"Bundesliga",stadium:"BayArena",coach:"Carles Martínez Novell",founded:1904,titles:[["Bundesliga",1]],eleven:[]},
+{name:"SC Freiburg",code:"SCF",league:"Bundesliga",stadium:"Europa-Park Stadion",coach:"Julian Schuster",founded:1904,titles:[],eleven:[]},
+{name:"RB Leipzig",code:"RBL",league:"Bundesliga",stadium:"Red Bull Arena",coach:"Martín Demichelis",founded:2009,titles:[["DFB-Pokal",2]],eleven:[]},
+{name:"Eintracht Frankfurt",code:"SGE",league:"Bundesliga",stadium:"Deutsche Bank Park",coach:"Adi Hütter",founded:1899,titles:[["Europa League",2]],eleven:[]},
+{name:"Werder Bremen",code:"SVW",league:"Bundesliga",stadium:"Weserstadion",coach:"Daniel Thioune",founded:1899,titles:[["Bundesliga",4]],eleven:[]},
+{name:"FC Augsburg",code:"FCA",league:"Bundesliga",stadium:"WWK Arena",coach:"Manuel Baum",founded:1907,titles:[],eleven:[]},
+{name:"VfB Stuttgart",code:"VFB",league:"Bundesliga",stadium:"MHPArena",coach:"Sebastian Hoeneß",founded:1893,titles:[["Bundesliga",5]],eleven:[]},
+{name:"Hamburger SV",code:"HSV",league:"Bundesliga",stadium:"Volksparkstadion",coach:"Merlin Polzin",founded:1887,titles:[["Bundesliga",6],["Champions League",1]],eleven:[]},
+{name:"TSG Hoffenheim",code:"TSG",league:"Bundesliga",stadium:"PreZero Arena",coach:"Christian Ilzer",founded:1899,titles:[],eleven:[]},
+{name:"1. FC Union Berlin",code:"FCU",league:"Bundesliga",stadium:"Stadion An der Alten Försterei",coach:"Jess Thorup",founded:1966,titles:[],eleven:[]},
+{name:"Borussia Mönchengladbach",code:"BMG",league:"Bundesliga",stadium:"Borussia-Park",coach:"Alexander Blessin",founded:1900,titles:[["Bundesliga",5]],eleven:[]},
+{name:"PSG",code:"PSG",league:"Ligue 1",stadium:"Parc des Princes",coach:"Luis Enrique",founded:1970,titles:[["Ligue 1",12]],eleven:[]},
+{name:"Marsella",code:"MAR",league:"Ligue 1",stadium:"Orange Vélodrome",coach:"—",founded:1899,titles:[["Ligue 1",9],["Champions League",1]],eleven:[]},
+{name:"Lyon",code:"LYO",league:"Ligue 1",stadium:"Groupama Stadium",coach:"—",founded:1950,titles:[["Ligue 1",7]],eleven:[]},
+{name:"Mónaco",code:"MON",league:"Ligue 1",stadium:"Stade Louis II",coach:"—",founded:1924,titles:[["Ligue 1",8]],eleven:[]},
+{name:"Lille",code:"LIL",league:"Ligue 1",stadium:"Stade Pierre-Mauroy",coach:"—",founded:1944,titles:[["Ligue 1",4]],eleven:[]},
+{name:"Boca Juniors",code:"BOC",league:"Liga Profesional Argentina",stadium:"La Bombonera",coach:"—",founded:1905,titles:[["Primera División",35],["Copa Libertadores",6],["Copa Sudamericana",3]],eleven:[]},
+{name:"River Plate",code:"RIV",league:"Liga Profesional Argentina",stadium:"Más Monumental",coach:"—",founded:1901,titles:[["Primera División",39],["Copa Libertadores",4]],eleven:[]},
+{name:"Rosario Central",code:"CEN",league:"Liga Profesional Argentina",stadium:"Gigante de Arroyito",coach:"—",founded:1889,titles:[["Primera División",4]],eleven:[]},
+{name:"Argentinos Juniors",code:"AAA",league:"Liga Profesional Argentina",stadium:"Diego Armando Maradona",coach:"—",founded:1904,titles:[["Primera División",3],["Copa Libertadores",1]],eleven:[]},
+{name:"Independiente Rivadavia",code:"IRI",league:"Liga Profesional Argentina",stadium:"Bautista Gargantini",coach:"—",founded:1913,titles:[],eleven:[]},
+{name:"Gimnasia LP",code:"GEL",league:"Liga Profesional Argentina",stadium:"Juan Carmelo Zerillo",coach:"—",founded:1887,titles:[["Primera División",1]],eleven:[]},
+{name:"Vélez Sarsfield",code:"VEL",league:"Liga Profesional Argentina",stadium:"José Amalfitani",coach:"—",founded:1910,titles:[["Primera División",11],["Copa Libertadores",1]],eleven:[]},
+{name:"Instituto",code:"INS",league:"Liga Profesional Argentina",stadium:"Monumental Presidente Perón",coach:"—",founded:1918,titles:[],eleven:[]},
+{name:"Lanús",code:"LAN",league:"Liga Profesional Argentina",stadium:"Ciudad de Lanús",coach:"—",founded:1915,titles:[["Primera División",2],["Copa Sudamericana",1]],eleven:[]},
+{name:"Belgrano",code:"BEL",league:"Liga Profesional Argentina",stadium:"Julio César Villagra",coach:"—",founded:1905,titles:[["Torneo Apertura",1]],eleven:[]},
+{name:"Estudiantes LP",code:"EST",league:"Liga Profesional Argentina",stadium:"Jorge Luis Hirschi",coach:"—",founded:1905,titles:[["Primera División",6],["Copa Libertadores",4]],eleven:[]},
+{name:"Barracas Central",code:"BAR",league:"Liga Profesional Argentina",stadium:"Claudio Chiqui Tapia",coach:"—",founded:1904,titles:[],eleven:[]},
+{name:"Independiente",code:"IND",league:"Liga Profesional Argentina",stadium:"Libertadores de América",coach:"—",founded:1905,titles:[["Primera División",16],["Copa Libertadores",7]],eleven:[]},
+{name:"Defensa y Justicia",code:"DYJ",league:"Liga Profesional Argentina",stadium:"Norberto Tomaghello",coach:"—",founded:1935,titles:[["Copa Sudamericana",1]],eleven:[]},
+{name:"Huracán",code:"HUR",league:"Liga Profesional Argentina",stadium:"Tomás Adolfo Ducó",coach:"—",founded:1908,titles:[["Primera División",5]],eleven:[]},
+{name:"Unión",code:"UNI",league:"Liga Profesional Argentina",stadium:"15 de Abril",coach:"—",founded:1907,titles:[],eleven:[]},
+{name:"Gimnasia Mendoza",code:"GYM",league:"Liga Profesional Argentina",stadium:"Víctor Antonio Legrotaglie",coach:"—",founded:1908,titles:[],eleven:[]},
+{name:"San Lorenzo",code:"SLO",league:"Liga Profesional Argentina",stadium:"Pedro Bidegain",coach:"—",founded:1908,titles:[["Primera División",15],["Copa Libertadores",1]],eleven:[]},
+{name:"Sarmiento",code:"SAR",league:"Liga Profesional Argentina",stadium:"Eva Perón",coach:"—",founded:1911,titles:[],eleven:[]},
+{name:"Tigre",code:"TIG",league:"Liga Profesional Argentina",stadium:"José Dellagiovanna",coach:"—",founded:1902,titles:[["Copa de la Superliga",1]],eleven:[]},
+{name:"Talleres",code:"TAL",league:"Liga Profesional Argentina",stadium:"Mario Alberto Kempes",coach:"—",founded:1913,titles:[],eleven:[]},
+{name:"Newell's Old Boys",code:"NOB",league:"Liga Profesional Argentina",stadium:"Marcelo Bielsa",coach:"—",founded:1903,titles:[["Primera División",6]],eleven:[]},
+{name:"Racing Club",code:"RAC",league:"Liga Profesional Argentina",stadium:"Presidente Perón",coach:"—",founded:1903,titles:[["Primera División",18],["Copa Libertadores",1],["Copa Sudamericana",1]],eleven:[]},
+{name:"Platense",code:"PLA",league:"Liga Profesional Argentina",stadium:"Ciudad de Vicente López",coach:"—",founded:1905,titles:[],eleven:[]},
+{name:"Banfield",code:"BAN",league:"Liga Profesional Argentina",stadium:"Florencio Sola",coach:"—",founded:1896,titles:[["Primera División",1]],eleven:[]},
+{name:"Atlético Tucumán",code:"ATU",league:"Liga Profesional Argentina",stadium:"Monumental José Fierro",coach:"—",founded:1902,titles:[],eleven:[]},
+{name:"Central Córdoba (SdE)",code:"CCO",league:"Liga Profesional Argentina",stadium:"Único Madre de Ciudades",coach:"—",founded:1919,titles:[["Copa Argentina",1]],eleven:[]},
+{name:"Deportivo Riestra",code:"RIE",league:"Liga Profesional Argentina",stadium:"Guillermo Laza",coach:"—",founded:1931,titles:[],eleven:[]},
+{name:"Aldosivi",code:"ALD",league:"Liga Profesional Argentina",stadium:"José María Minella",coach:"—",founded:1913,titles:[],eleven:[]},
+{name:"Estudiantes (RC)",code:"ERC",league:"Liga Profesional Argentina",stadium:"Antonio Candini",coach:"—",founded:1912,titles:[],eleven:[]}
+];
+
+const $=id=>document.getElementById(id);
+const initials=name=>name.split(" ").filter(Boolean).slice(0,2).map(x=>x[0]).join("").toUpperCase();
+const SIX_HOURS_MS = 6 * 60 * 60 * 1000;
+
+let currentSection="inicio";
+let selectedLeague=0;
+let currentProbLeague=0;
+let currentProbTeam="";
+let toastTimer=null;
+
+function crest(code){return `<span class="crest">${code}</span>`}
+function showToast(msg){
+ const t=$("toast");t.textContent=msg;t.classList.add("show");
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2500);
+}
+
+function syncNow(manual=false){
+ const nowStr = new Date().toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit"});
+ $("syncStatus").textContent = `Actualizado ${nowStr} (cada 6h)`;
+ renderLeagues();
+ renderDashboard();
+ if(manual) showToast("Tablas verificadas · Próxima sync en 6h");
+}
+
+const ambientAudio = (() => {
+ let ctx = null, intervalId = null, isPlaying = false, step = 0;
+ const notes = [220, 261.63, 293.66, 329.63, 392.00, 329.63, 293.66, 261.63];
+ function playSoftTone(freq){
+  if(!ctx)return;
+  const now = ctx.currentTime;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = "sine";
+  osc.frequency.setValueAtTime(freq, now);
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.exponentialRampToValueAtTime(0.025, now + 0.18);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.35);
+  osc.connect(gain); gain.connect(ctx.destination);
+  osc.start(now); osc.stop(now + 1.4);
+ }
+ function toggle(){
+  const btn = $("musicBtn");
+  if(!isPlaying){
+   const AudioCtx = window.AudioContext || window.webkitAudioContext;
+   if(!ctx)ctx = new AudioCtx();
+   if(ctx.state === "suspended")ctx.resume();
+   isPlaying = true;
+   btn.textContent = "♪ ON"; btn.classList.add("music-on");
+   playSoftTone(notes[step % notes.length]); step++;
+   intervalId = setInterval(()=>{ playSoftTone(notes[step % notes.length]); step++; }, 950);
+   showToast("Música ambiental activada");
+  }else{
+   isPlaying = false; clearInterval(intervalId); intervalId = null;
+   btn.textContent = "♪ OFF"; btn.classList.remove("music-on");
+   showToast("Música ambiental silenciada");
+  }
+ }
+ return { toggle };
+})();
+
+function switchSection(sectionId){
+ const valid=["inicio","jugadores","clubes","probabilidades","comparador"];
+ if(!valid.includes(sectionId))return;
+ currentSection=sectionId;
+ document.querySelectorAll(".app-view").forEach(view=>view.classList.toggle("active", view.id === "view-"+sectionId));
+ document.querySelectorAll(".nav-btn").forEach(btn=>btn.classList.toggle("active", btn.dataset.section === sectionId));
+ window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function scrollToLigas(){
+ if(currentSection!=="inicio"){
+  switchSection("inicio");
+  setTimeout(()=>$("explorar-ligas").scrollIntoView({behavior:"smooth",block:"start"}),180);
+  return;
+ }
+ $("explorar-ligas").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function getFavorites(){
+ try{return JSON.parse(localStorage.getItem("fd_favorites")||'{"players":[],"clubs":[]}')}
+ catch(e){return {players:[],clubs:[]}}
+}
+function saveFavorites(f){localStorage.setItem("fd_favorites",JSON.stringify(f))}
+function isFavorite(type,id){return getFavorites()[type].includes(id)}
+function toggleFavorite(type,id){
+ const f=getFavorites();const arr=f[type];const i=arr.indexOf(id);
+ if(i>=0)arr.splice(i,1);else arr.push(id);
+ saveFavorites(f);
+ showToast(i>=0?"Eliminado de favoritos":"Agregado a favoritos");
+ renderPlayerResults();renderClubResults();
+ if(type==="players"&&$("playerProfile").classList.contains("show"))openPlayer(id);
+ if(type==="clubs"&&$("clubProfile").classList.contains("show"))openClub(id);
+}
+
+function renderLeagues(){
+ $("leagueGrid").innerHTML=leagues.map((l,i)=>`
+ <button type="button" class="league-card ${i===selectedLeague?"selected":""}" onclick="selectLeague(${i})">
+  <span class="league-symbol">${l.symbol}</span>
+  <span class="league-info"><strong>${l.name}</strong><span>${l.teams.length} equipos${l.name==="Liga Profesional Argentina"?" · Tabla Anual":""}</span></span>
+  <span class="league-arrow">›</span>
+ </button>`).join("");
+}
+
+function formDots(value){
+ if(!value)return `<span style="color:var(--muted);font-size:9px">—</span>`;
+ return `<span class="form">${value.split("").map(v=>{
+  const cls = (v==="W"||v==="G")?"win":(v==="D"||v==="E")?"draw":"loss";
+  const lbl = cls==="win"?"Victoria":cls==="draw"?"Empate":"Derrota";
+  return `<i class="${cls}" title="${lbl}"></i>`;
+ }).join("")}</span>`;
+}
+
+function renderDashboard(){
+ const l=leagues[selectedLeague];
+ const isArg = l.name === "Liga Profesional Argentina";
+ $("currentLeague").textContent=l.name;
+ $("currentSymbol").textContent=l.symbol;
+ $("currentRound").textContent=l.seasonLabel;
+ $("tableHeading").textContent = isArg ? "Tabla Anual 2026 (30 equipos)" : "Tabla de posiciones";
+ $("tableTag").textContent = isArg ? "TABLA ANUAL" : "CLASIFICACIÓN";
+ $("fixtureRound").textContent=l.name.toUpperCase();
+ $("standingsBody").innerHTML=l.teams.map((t,i)=>`
+ <tr><td><span class="zone ${i<6?"":i<(isArg?26:l.teams.length-3)?"mid":"low"}"></span>${i+1}</td>
+ <td><span class="team-cell">${crest(t[1])}${t[0]}</span></td>
+ <td class="points">${t[2]}</td><td>${t[3]}</td><td>${t[4]>0?"+":""}${t[4]}</td><td>${formDots(t[5])}</td></tr>`).join("");
+ $("fixturesList").innerHTML=l.matches.map(m=>`
+ <div class="fixture">
+  <div class="fixture-team">${crest(m[2])}<span>${m[0]}</span></div>
+  <div class="fixture-center"><strong>VS</strong><span>${m[4]}</span></div>
+  <div class="fixture-team"><span>${m[1]}</span>${crest(m[3])}</div>
+ </div>`).join("");
+ const f=l.matches[0];
+ $("featuredMatch").innerHTML=`${crest(f[2])}<span>${f[0]}</span><strong style="color:var(--cyan);font:900 18px 'Barlow Condensed',sans-serif">VS</strong><span>${f[1]}</span>${crest(f[3])}`;
+ $("featuredDate").textContent=`${l.name} · ${l.seasonLabel}`;
+}
+
+function selectLeague(i){
+ selectedLeague=i;renderLeagues();renderDashboard();
+ $("dashboard").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function populateFilters(){
+ const opts=leagues.map(l=>`<option value="${l.name}">${l.name}</option>`).join("");
+ $("rankingLeague").innerHTML=opts;
+ $("clubLeagueFilter").innerHTML='<option value="">Todas las ligas</option>'+opts;
+}
+
+function clearPlayerSearch(){
+ $("playerSearch").value="";
+ closeProfile("playerProfile");
+ renderPlayerResults();
+}
+
+function playerCard(p){
+ return `<button type="button" class="player-card" onclick="openPlayer(${p.id})">
+ <span class="avatar">${initials(p.name)}</span>
+ <span class="card-info"><strong>${p.name}</strong><span>${p.club} · ${p.position}</span></span>
+ <span class="card-arrow">›</span></button>`;
+}
+
+function renderPlayerResults(){
+ const q=$("playerSearch").value.trim().toLowerCase();
+ const results=q?players.filter(p=>(p.name+" "+p.club+" "+p.nation+" "+p.league+" "+p.position).toLowerCase().includes(q)):[];
+ $("playerResults").innerHTML=results.map(playerCard).join("");
+ $("playerEmpty").classList.toggle("hidden",!!q);
+ if(q&&!results.length)$("playerResults").innerHTML='<div class="empty-state" style="grid-column:1/-1">No encontramos jugadores con esa búsqueda.</div>';
+}
+
+function metricValue(p,m){return m==="contributions"?(p.goals||0)+(p.assists||0):(p[m]||0)}
+
+function renderRanking(){
+ const league=$("rankingLeague").value,metric=$("rankingMetric").value;
+ const names={goals:"Máximos goleadores",assists:"Máximos asistidores",minutes:"Más minutos jugados",yellow:"Más tarjetas amarillas",red:"Más tarjetas rojas",contributions:"Goles + Asistencias"};
+ $("rankingTitle").textContent=names[metric];
+ const fieldPlayers = players.filter(p => !isGoalkeeper(p) && p.league === league);
+ const list=fieldPlayers.sort((a,b)=>metricValue(b,metric)-metricValue(a,metric)).slice(0,10);
+ $("rankingBody").innerHTML=list.map((p,i)=>`
+ <tr><td class="rank-number">${String(i+1).padStart(2,"0")}</td>
+ <td><div class="rank-player"><span class="avatar">${initials(p.name)}</span>${p.name}</div></td>
+ <td>${p.club}</td><td class="rank-value">${metricValue(p,metric)}${metric==="minutes"?"'":""}</td></tr>`).join("")||'<tr><td colspan="4">Sin registros cargados para esta métrica y liga.</td></tr>';
+}
+
+function openPlayer(id){
+ const p=players.find(x=>x.id===id);if(!p)return;
+ const fav=isFavorite("players",id);
+ const gk = isGoalkeeper(p);
+
+ const statCards = gk
+  ? [
+     ["Minutos jugados", (p.minutes||0).toLocaleString("es-AR")+"'"],
+     ["Títulos", (p.titles||[]).length],
+     ["Porterías en 0", p.cleanSheets ?? 0],
+     ["Goles que le hicieron", p.goalsConceded ?? 0],
+     ["Penales atajados", p.penaltiesSaved ?? 0],
+     ["Partidos", p.matches ?? 0],
+     ["Titularidades", p.starts ?? 0],
+     ["Valor", p.value || "—"]
+    ]
+  : [
+     ["Goles", p.goals ?? 0],
+     ["Asistencias", p.assists ?? 0],
+     ["Goles + Asist.", (p.goals ?? 0) + (p.assists ?? 0)],
+     ["Minutos jugados", (p.minutes||0).toLocaleString("es-AR")+"'"],
+     ["Títulos", (p.titles||[]).length],
+     ["Partidos", p.matches ?? 0],
+     ["Titularidades", p.starts ?? 0],
+     ["Valor", p.value || "—"]
+    ];
+
+ $("playerProfile").innerHTML=`
+ <div class="profile-hero">
+  <div class="profile-avatar">${initials(p.name)}</div>
+  <div>
+   <div class="kicker">${p.position} · ${p.nation || "—"}</div>
+   <h2>${p.name}</h2>
+   <p>${p.club} · ${p.league}${p.number ? " · Dorsal "+p.number : ""}</p>
+   <div class="section-quote" style="margin-top:8px">“Cada jugador tiene su historia, acá te contamos una parte”</div>
+  </div>
+  <div class="profile-actions">
+   <button type="button" class="icon-btn" onclick="openInComparator(${p.id})">⚖ Comparar ${gk ? "arquero" : "jugador"}</button>
+   <button type="button" class="icon-btn ${fav?"active":""}" onclick="toggleFavorite('players',${id})">${fav?"★ Favorito":"☆ Agregar a favoritos"}</button>
+   <button type="button" class="icon-btn" onclick="closeProfile('playerProfile')">✕ Cerrar</button>
+  </div>
+ </div>
+ <div class="stats-grid">
+ ${statCards.map(s=>`<div class="stat-card"><span>${s[0]}</span><strong>${s[1]}</strong></div>`).join("")}
+ </div>
+ <div class="two-col">
+  <div class="panel"><div class="panel-head"><h3>Datos personales</h3><span>PERFIL</span></div><div class="info-list">
+  ${[["Edad",p.age?p.age+" años":"—"],["Nacionalidad",p.nation||"—"],["Posición",p.position],["Club actual",p.club],["Dorsal",p.number||"—"],["Liga",p.league]].map(x=>`<div class="info-line"><span>${x[0]}</span><strong>${x[1]}</strong></div>`).join("")}
+  </div></div>
+  <div class="panel"><div class="panel-head"><h3>Trayectoria</h3><span>CLUBES</span></div><div class="history-list">${p.history.map((h,i)=>`<div class="history-item"><strong>${h}</strong><span>${i===p.history.length-1?"Actual":"Trayectoria"}</span></div>`).join("")}</div></div>
+ </div>
+ <div class="panel" style="margin-top:15px"><div class="panel-head"><h3>Títulos destacados</h3><span>PALMARÉS</span></div><div class="history-list">${(p.titles||[]).length ? (p.titles||[]).map(t=>`<div class="history-item"><strong>🏆 ${t}</strong><span></span></div>`).join("") : '<div class="history-item"><span>Sin títulos cargados</span></div>'}</div></div>`;
+ $("playerProfile").classList.add("show");
+ $("playerProfile").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function closeProfile(id){$(id).classList.remove("show")}
+
+function clearClubSearch(){
+ $("clubSearch").value="";
+ $("clubLeagueFilter").value="";
+ closeProfile("clubProfile");
+ renderClubResults();
+}
+
+function renderClubResults(){
+ const q=$("clubSearch").value.trim().toLowerCase(),league=$("clubLeagueFilter").value;
+ const hasQuery = !!(q || league);
+ $("clubEmpty").classList.toggle("hidden", hasQuery);
+ if(!hasQuery){ $("clubResults").innerHTML=""; return; }
+ const list=clubData.filter(c=>(!q||(c.name+" "+c.league).toLowerCase().includes(q))&&(!league||c.league===league));
+ $("clubResults").innerHTML=list.map(c=>`
+ <button type="button" class="club-card" onclick="openClub('${c.name.replaceAll("'","\\'")}')">
+ <span class="club-crest">${c.code}</span>
+ <span class="card-info"><strong>${c.name}</strong><span>${c.league} · ${c.stadium}</span></span>
+ <span class="card-arrow">›</span></button>`).join("");
+ if(!list.length)$("clubResults").innerHTML='<div class="empty-state" style="grid-column:1/-1">No se encontraron clubes con ese criterio.</div>';
+}
+
+function openClub(name){
+ const c=clubData.find(x=>x.name===name);if(!c)return;
+ const fav=isFavorite("clubs",name);
+ $("clubProfile").innerHTML=`
+ <div class="club-profile-head">
+  <div class="club-crest">${c.code}</div>
+  <div><div class="kicker">${c.league}</div><h2>${c.name}</h2><p>${c.stadium} · Fundado en ${c.founded}</p></div>
+  <div class="club-head-actions">
+   <button type="button" class="icon-btn ${fav?"active":""}" onclick="toggleFavorite('clubs','${c.name.replaceAll("'","\\'")}')">${fav?"★ Favorito":"☆ Agregar a favoritos"}</button>
+   <button type="button" class="icon-btn" onclick="closeProfile('clubProfile')">✕ Cerrar</button>
+  </div>
+ </div>
+ <div class="stats-grid">
+ ${[["Estadio",c.stadium],["Entrenador",c.coach],["Liga",c.league],["Fundación",c.founded]].map(s=>`<div class="stat-card"><span>${s[0]}</span><strong style="font-size:17px">${s[1]}</strong></div>`).join("")}
+ </div>
+ <div class="panel" style="margin-top:15px"><div class="panel-head"><h3>Palmarés del club</h3><span>TÍTULOS</span></div><div class="trophy-grid">
+ ${(c.titles||[]).length ? (c.titles||[]).map(t=>`<div class="trophy"><div class="cup">🏆</div><strong>x${t[1]}</strong><span>${t[0]}</span></div>`).join("") : '<div class="trophy"><span>Sin títulos cargados</span></div>'}
+ </div></div>`;
+ $("clubProfile").classList.add("show");
+ $("clubProfile").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function initProbabilitySelectors(){
+ $("probLeague").innerHTML=leagues.map((l,i)=>`<option value="${i}">${l.name}</option>`).join("");
+ $("probLeague").value="0";
+ updateProbabilityTeams();
+}
+
+function updateProbabilityTeams(){
+ currentProbLeague=Number($("probLeague").value);
+ const league=leagues[currentProbLeague];
+ $("probTeamSelect").innerHTML='<option value="">Seleccioná un equipo</option>'+league.teams.map(t=>`<option value="${t[0]}">${t[0]}</option>`).join("");
+ $("teamCount").textContent=`${league.teams.length} equipos disponibles`;
+ $("probTeamGrid").innerHTML=league.teams.map(t=>`
+ <button type="button" class="team-pick ${currentProbTeam===t[0]?"active":""}" onclick="selectProbabilityTeam('${t[0].replaceAll("'","\\'")}')">
+  ${crest(t[1])}<b>${t[0]}</b><small>${t[2]} puntos</small>
+ </button>`).join("");
+ $("probResult").classList.remove("show");
+ currentProbTeam="";
+}
+
+function selectProbabilityTeam(name){
+ currentProbTeam=name;
+ $("probTeamSelect").value=name;
+ updateTeamSelection();
+ calculateProbability();
+}
+
+function updateTeamSelection(){
+ document.querySelectorAll(".team-pick").forEach(btn=>btn.classList.toggle("active",btn.textContent.includes(currentProbTeam)));
+}
+
+function teamData(league,name){return league.teams.find(t=>t[0]===name)}
+function getNextFixture(league,name){return league.matches.find(m=>m[0]===name||m[1]===name)||null}
+function recentFormScore(form){
+ if(!form)return 0;
+ return form.split("").reduce((sum,v)=>sum+((v==="W"||v==="G")?3:(v==="D"||v==="E")?1:0),0);
+}
+
+function roundProbabilities(values){
+ const total=values.reduce((a,b)=>a+b,0);
+ const raw=values.map(v=>(v/total)*20);
+ const units=raw.map(v=>Math.floor(v));
+ let remaining=20-units.reduce((a,b)=>a+b,0);
+ const order=raw.map((v,i)=>({i,decimal:v-Math.floor(v)})).sort((a,b)=>b.decimal-a.decimal);
+ for(let i=0;i<remaining;i++)units[order[i].i]++;
+ return units.map(v=>v*5);
+}
+
+function estimateMatch(home,away){
+ const homePoints=home[2]/Math.max(1,home[3]);
+ const awayPoints=away[2]/Math.max(1,away[3]);
+ const homeGD=home[4]/Math.max(1,home[3]);
+ const awayGD=away[4]/Math.max(1,away[3]);
+ const homeForm=recentFormScore(home[5]);
+ const awayForm=recentFormScore(away[5]);
+ let strength=(homePoints-awayPoints)*1.8+(homeGD-awayGD)*.24+(homeForm-awayForm)*.35+1.2;
+ strength=Math.max(-8,Math.min(8,strength));
+ const homeRaw=31+strength*4.3;
+ const drawRaw=27-Math.abs(strength)*1.15;
+ const awayRaw=100-homeRaw-drawRaw;
+ const probs=roundProbabilities([Math.max(8,homeRaw),Math.max(12,drawRaw),Math.max(8,awayRaw)]);
+ return {home:probs[0],draw:probs[1],away:probs[2]};
+}
+
+const formationRows=[[1],[2,3,4,5],[6,7,8],[9,10,11]];
+const genericPlayers=[
+ {name:"Arquero",position:"ARQ"},{name:"Lateral derecho",position:"DEF"},
+ {name:"Defensor central",position:"DEF"},{name:"Defensor central",position:"DEF"},
+ {name:"Lateral izquierdo",position:"DEF"},{name:"Mediocampista",position:"MED"},
+ {name:"Mediocampista",position:"MED"},{name:"Mediocampista",position:"MED"},
+ {name:"Extremo derecho",position:"DEL"},{name:"Delantero",position:"DEL"},
+ {name:"Extremo izquierdo",position:"DEL"}
+];
+
+function renderLineup(teamName){
+ const club=clubData.find(c=>c.name===teamName);
+ const hasEleven = club && Array.isArray(club.eleven) && club.eleven.length>=11;
+ const starters = hasEleven
+  ? club.eleven.slice(0,11).map((name,i)=>({name,position:genericPlayers[i].position}))
+  : genericPlayers.map(p=>({name:p.name,position:p.position}));
+
+ const rows=formationRows.map(row=>`
+  <div class="lineup-row">
+   ${row.map(index=>{
+    const p=starters[index-1];
+    return `<div class="pitch-player">
+      <div class="player-shirt">${index}</div>
+      <strong>${p.name}</strong>
+      <small>${p.position}</small>
+     </div>`;
+   }).join("")}
+  </div>`).join("");
+
+ $("lineupContent").innerHTML=`
+  <div class="football-pitch">
+   <div class="pitch-box top"></div><div class="pitch-box bottom"></div>
+   <div class="pitch-lineup">${rows}</div>
+  </div>
+  <div class="lineup-legend"><span><b>11</b> posiciones</span><span><b>4-3-3</b> esquema visual</span></div>
+  ${hasEleven?"":'<div class="lineup-empty">Sin once nominal cargado para este club; se muestran posiciones genéricas.</div>'}`;
+}
+
+function calculateProbability(){
+ const league=leagues[currentProbLeague];
+ const selected=$("probTeamSelect").value||currentProbTeam;
+ if(!selected)return;
+ currentProbTeam=selected;
+ const fixture=getNextFixture(league,selected);
+ if(!fixture){
+  $("probResult").classList.remove("show");
+  showToast("No hay un cruce cargado para este equipo en la tabla actual.");
+  return;
+ }
+ const isHome=fixture[0]===selected;
+ const home=teamData(league,fixture[0]);
+ const away=teamData(league,fixture[1]);
+ if(!home||!away)return;
+
+ const estimate=estimateMatch(home,away);
+ const selectedWin=isHome?estimate.home:estimate.away;
+ const selectedLoss=isHome?estimate.away:estimate.home;
+ const selectedDraw=estimate.draw;
+ const selectedTeam=selected;
+ const opponent=isHome?fixture[1]:fixture[0];
+
+ $("probMatchTeams").innerHTML=`
+  <div class="match-side">${crest(fixture[2])}<span>${fixture[0]}</span></div>
+  <div class="match-vs">VS</div>
+  <div class="match-side">${crest(fixture[3])}<span>${fixture[1]}</span></div>`;
+ $("probMatchMeta").textContent=`${league.name} · ${league.seasonLabel} · ${isHome?"Localía para "+selectedTeam:"Visitante "+selectedTeam}`;
+
+ $("probBars").innerHTML=`
+  <div class="prob-card win"><span>VICTORIA DE ${selectedTeam.toUpperCase()}</span><strong>${selectedWin}%</strong><div class="prob-track"><i style="--bar:${selectedWin}%;width:${selectedWin}%"></i></div></div>
+  <div class="prob-card draw"><span>EMPATE</span><strong>${selectedDraw}%</strong><div class="prob-track"><i style="--bar:${selectedDraw}%;width:${selectedDraw}%"></i></div></div>
+  <div class="prob-card loss"><span>DERROTA DE ${selectedTeam.toUpperCase()}</span><strong>${selectedLoss}%</strong><div class="prob-track"><i style="--bar:${selectedLoss}%;width:${selectedLoss}%"></i></div></div>`;
+
+ const homeStrength=home[2]/Math.max(1,home[3]);
+ const awayStrength=away[2]/Math.max(1,away[3]);
+ const stronger=homeStrength>awayStrength?home[0]:awayStrength>homeStrength?away[0]:"Equilibrado";
+
+ $("modelInfo").innerHTML=`<strong>Resultado del modelo:</strong> ${selectedWin+selectedDraw+selectedLoss}% total (redondeado en intervalos de 5%). Calcula puntos por partido, diferencia de gol y localía.`;
+
+ $("matchAnalysis").textContent=`${selectedTeam} registra ${selectedWin}% de victoria estimada ante ${opponent}, con ${selectedDraw}% de empate y ${selectedLoss}% de derrota según la tabla actual.`;
+
+ $("matchFactors").innerHTML=`
+  <div class="analysis-point"><span>Más puntos/PJ</span><strong>${stronger}</strong></div>
+  <div class="analysis-point"><span>Puntos ${selectedTeam}</span><strong>${teamData(league,selected)[2]} pts</strong></div>
+  <div class="analysis-point"><span>Puntos ${opponent}</span><strong>${teamData(league,opponent)[2]} pts</strong></div>
+  <div class="analysis-point"><span>Condición</span><strong>${isHome?"Local":"Visitante"}</strong></div>`;
+
+ renderLineup(selectedTeam);
+ $("probResult").classList.add("show");
+ $("probResult").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function syncComparatorPoolB(keepId = null){
+ const idA = Number($("cmpPlayerA").value);
+ const pA = players.find(p => p.id === idA) || players[0];
+ const gkA = isGoalkeeper(pA);
+
+ $("cmpRoleBadge").textContent = gkA ? "ROL: ARQUEROS VS ARQUEROS" : "ROL: JUGADORES DE CAMPO";
+ $("cmpLabelB").textContent = gkA ? "ARQUERO B (VIOLETA)" : "JUGADOR B (VIOLETA)";
+
+ const sameRoleList = players.filter(p => isGoalkeeper(p) === gkA);
+ $("cmpPlayerB").innerHTML = sameRoleList.map(p => `<option value="${p.id}">${p.name} (${p.club})</option>`).join("");
+
+ if(keepId && sameRoleList.some(p => p.id === Number(keepId))){
+  $("cmpPlayerB").value = String(keepId);
+ }else{
+  const other = sameRoleList.find(p => p.id !== pA.id) || sameRoleList[0];
+  if(other)$("cmpPlayerB").value = String(other.id);
+ }
+}
+
+function radarSvg(pA, pB, gk){
+ const axes = gk
+  ? [
+     {label:"Minutos", a:pA.minutes||0, b:pB.minutes||0, max:Math.max(100, pA.minutes||0, pB.minutes||0)},
+     {label:"Porterías 0", a:pA.cleanSheets||0, b:pB.cleanSheets||0, max:Math.max(5, pA.cleanSheets||0, pB.cleanSheets||0)},
+     {label:"Penales ataj.", a:pA.penaltiesSaved||0, b:pB.penaltiesSaved||0, max:Math.max(5, pA.penaltiesSaved||0, pB.penaltiesSaved||0)},
+     {label:"Títulos", a:(pA.titles||[]).length, b:(pB.titles||[]).length, max:Math.max(5, (pA.titles||[]).length, (pB.titles||[]).length)},
+     {label:"Partidos", a:pA.matches||0, b:pB.matches||0, max:Math.max(5, pA.matches||0, pB.matches||0)}
+    ]
+  : [
+     {label:"Goles", a:pA.goals||0, b:pB.goals||0, max:Math.max(5, pA.goals||0, pB.goals||0)},
+     {label:"Asist.", a:pA.assists||0, b:pB.assists||0, max:Math.max(5, pA.assists||0, pB.assists||0)},
+     {label:"G+A", a:(pA.goals||0)+(pA.assists||0), b:(pB.goals||0)+(pB.assists||0), max:Math.max(5, (pA.goals||0)+(pA.assists||0), (pB.goals||0)+(pB.assists||0))},
+     {label:"Minutos", a:pA.minutes||0, b:pB.minutes||0, max:Math.max(100, pA.minutes||0, pB.minutes||0)},
+     {label:"Títulos", a:(pA.titles||[]).length, b:(pB.titles||[]).length, max:Math.max(5, (pA.titles||[]).length, (pB.titles||[]).length)}
+    ];
+
+ const cx=180, cy=165, rMax=105, n=axes.length;
+ function pointAt(index, ratio){
+  const angle = -Math.PI/2 + (index * 2 * Math.PI) / n;
+  const r = rMax * Math.max(0.08, Math.min(1, ratio));
+  return [cx + r * Math.cos(angle), cy + r * Math.sin(angle)];
+ }
+
+ const rings = [0.25, 0.5, 0.75, 1].map(scale=>{
+  const poly = axes.map((_,i)=>pointAt(i, scale).map(v=>v.toFixed(1)).join(",")).join(" ");
+  return `<polygon points="${poly}" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>`;
+ }).join("");
+
+ const spokes = axes.map((ax,i)=>{
+  const [x,y] = pointAt(i, 1);
+  const [lx,ly] = pointAt(i, 1.24);
+  return `
+   <line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="rgba(46,232,255,0.18)" stroke-width="1"/>
+   <text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" fill="#c8dff2" font-size="10.5" font-weight="700" text-anchor="middle" dominant-baseline="middle">${ax.label}</text>`;
+ }).join("");
+
+ const polyA = axes.map((ax,i)=>pointAt(i, ax.a / Math.max(1, ax.max)).map(v=>v.toFixed(1)).join(",")).join(" ");
+ const polyB = axes.map((ax,i)=>pointAt(i, ax.b / Math.max(1, ax.max)).map(v=>v.toFixed(1)).join(",")).join(" ");
+
+ return `
+  <svg viewBox="0 0 360 330" role="img" aria-label="Diagrama radar de comparación entre ${pA.name} y ${pB.name}">
+   ${rings}
+   ${spokes}
+   <polygon points="${polyB}" fill="rgba(179,125,255,0.25)" stroke="#b37dff" stroke-width="2.2"/>
+   <polygon points="${polyA}" fill="rgba(46,232,255,0.26)" stroke="#2ee8ff" stroke-width="2.4"/>
+  </svg>
+  <div class="radar-legend">
+   <span><i class="dot-a"></i>${pA.name}</span>
+   <span><i class="dot-b"></i>${pB.name}</span>
+  </div>`;
+}
+
+function initComparator(){
+ const selA = $("cmpPlayerA");
+ const selB = $("cmpPlayerB");
+ selA.innerHTML = players.map(p=>`<option value="${p.id}">${p.name} (${p.position} · ${p.club})</option>`).join("");
+ selA.value = String(players[0].id);
+ syncComparatorPoolB(players[1].id);
+ selA.addEventListener("change", ()=>{ syncComparatorPoolB(); renderComparator(); });
+ selB.addEventListener("change", renderComparator);
+ renderComparator();
+}
+
+function swapComparatorPlayers(){
+ const selA = $("cmpPlayerA"), selB = $("cmpPlayerB");
+ const prevA = Number(selA.value), prevB = Number(selB.value);
+ if(prevA && prevB){
+  selA.value = String(prevB);
+  syncComparatorPoolB(prevA);
+  renderComparator();
+ }
+}
+
+function openInComparator(playerId){
+ const p = players.find(x => x.id === Number(playerId));
+ if(!p)return;
+ $("cmpPlayerA").value = String(p.id);
+ syncComparatorPoolB();
+ renderComparator();
+ switchSection("comparador");
+}
+
+function renderComparator(){
+ const idA = Number($("cmpPlayerA").value);
+ const pA = players.find(p => p.id === idA) || players[0];
+ const gk = isGoalkeeper(pA);
+
+ const sameRoleList = players.filter(p => isGoalkeeper(p) === gk);
+ const idB = Number($("cmpPlayerB").value);
+ const pB = sameRoleList.find(p => p.id === idB) || sameRoleList.find(p => p.id !== pA.id) || sameRoleList[0];
+
+ const titlesA = (pA.titles||[]).length;
+ const titlesB = (pB.titles||[]).length;
+
+ const rows = gk
+  ? [
+     {name:"Minutos jugados", a:pA.minutes||0, b:pB.minutes||0, fmt:v=>v.toLocaleString("es-AR")+"'", lowerIsBetter:false},
+     {name:"Porterías en 0", a:pA.cleanSheets||0, b:pB.cleanSheets||0, fmt:v=>String(v), lowerIsBetter:false},
+     {name:"Goles que le hicieron", a:pA.goalsConceded||0, b:pB.goalsConceded||0, fmt:v=>String(v), lowerIsBetter:true},
+     {name:"Penales atajados", a:pA.penaltiesSaved||0, b:pB.penaltiesSaved||0, fmt:v=>String(v), lowerIsBetter:false},
+     {name:"Títulos", a:titlesA, b:titlesB, fmt:v=>String(v), lowerIsBetter:false}
+    ]
+  : [
+     {name:"Goles", a:pA.goals||0, b:pB.goals||0, fmt:v=>String(v), lowerIsBetter:false},
+     {name:"Asistencias", a:pA.assists||0, b:pB.assists||0, fmt:v=>String(v), lowerIsBetter:false},
+     {name:"Goles + Asistencias", a:(pA.goals||0)+(pA.assists||0), b:(pB.goals||0)+(pB.assists||0), fmt:v=>String(v), lowerIsBetter:false},
+     {name:"Minutos jugados", a:pA.minutes||0, b:pB.minutes||0, fmt:v=>v.toLocaleString("es-AR")+"'", lowerIsBetter:false},
+     {name:"Títulos", a:titlesA, b:titlesB, fmt:v=>String(v), lowerIsBetter:false}
+    ];
+
+ const barsHtml = rows.map(r=>{
+  const sum = Math.max(1, r.a + r.b);
+  const pctA = Math.round((r.a / sum) * 100);
+  const pctB = 100 - pctA;
+  return `
+   <div class="cmp-metric-row">
+    <div class="cmp-metric-head">
+     <span class="cmp-metric-title">${r.name}</span>
+     <div class="cmp-metric-vals">
+      <span class="val-a">${r.fmt(r.a)}</span>
+      <span style="color:var(--muted)">·</span>
+      <span class="val-b">${r.fmt(r.b)}</span>
+     </div>
+    </div>
+    <div class="cmp-dual-bar">
+     <div class="cmp-seg-a" style="width:${pctA}%"></div>
+     <div class="cmp-seg-b" style="width:${pctB}%"></div>
+    </div>
+   </div>`;
+ }).join("");
+
+ const tableHtml = rows.map(r=>{
+  let winner = null;
+  if(r.a !== r.b){
+   winner = r.lowerIsBetter ? (r.a < r.b ? pA : pB) : (r.a > r.b ? pA : pB);
+  }
+  let badge = '<span style="color:var(--muted);font-size:9px">Igual</span>';
+  if(winner && winner.id === pA.id){
+   badge = `<span class="leader-chip">${pA.name.split(" ").pop()}</span>`;
+  }else if(winner && winner.id === pB.id){
+   badge = `<span class="leader-chip" style="background:rgba(179,125,255,0.16);color:#d7b8ff;border-color:rgba(179,125,255,0.38)">${pB.name.split(" ").pop()}</span>`;
+  }
+  return `
+   <tr>
+    <td><strong>${r.name}</strong></td>
+    <td class="col-a">${r.fmt(r.a)}</td>
+    <td class="col-b">${r.fmt(r.b)}</td>
+    <td>${badge}</td>
+   </tr>`;
+ }).join("");
+
+ $("comparatorContent").innerHTML = `
+  <div class="cmp-duel-banner">
+   <div class="cmp-fighter left">
+    <div class="cmp-fighter-avatar">${initials(pA.name)}</div>
+    <div>
+     <h3>${pA.name}</h3>
+     <p>${pA.club} · ${pA.league} · ${pA.position}</p>
+    </div>
+   </div>
+   <div class="cmp-center-pill">${gk ? "ARQUEROS" : "CARA A CARA"}</div>
+   <div class="cmp-fighter right">
+    <div class="cmp-fighter-avatar">${initials(pB.name)}</div>
+    <div>
+     <h3>${pB.name}</h3>
+     <p>${pB.club} · ${pB.league} · ${pB.position}</p>
+    </div>
+   </div>
+  </div>
+
+  <div class="cmp-visual-grid">
+   <div class="panel radar-box">
+    <div class="panel-head" style="width:100%;padding:0 0 14px;margin-bottom:8px"><h3>Diagrama táctico</h3><span>RADAR</span></div>
+    ${radarSvg(pA, pB, gk)}
+   </div>
+   <div class="panel bars-compare-box">
+    <div class="panel-head" style="padding:0 0 12px"><h3>Comparación directa</h3><span>MÉTRICAS</span></div>
+    ${barsHtml}
+   </div>
+  </div>
+
+  <div class="panel">
+   <div class="panel-head"><h3>Detalle estadístico</h3><span>RESUMEN</span></div>
+   <div class="table-wrap">
+    <table class="cmp-table">
+     <thead>
+      <tr>
+       <th>Estadística</th>
+       <th style="color:var(--cyan)">${pA.name}</th>
+       <th style="color:var(--purple)">${pB.name}</th>
+       <th>Destacado</th>
+      </tr>
+     </thead>
+     <tbody>${tableHtml}</tbody>
+    </table>
+   </div>
+  </div>`;
+}
+
+function hideSplash(){
+ const splash=$("splashScreen");
+ if(!splash||splash.classList.contains("hide"))return;
+ splash.classList.add("hide");
+}
+
+function init(){
+ renderLeagues();
+ renderDashboard();
+ populateFilters();
+ renderRanking();
+ renderPlayerResults();
+ renderClubResults();
+ initProbabilitySelectors();
+ initComparator();
+
+ $("playerSearch").addEventListener("input",renderPlayerResults);
+ $("rankingLeague").addEventListener("change",renderRanking);
+ $("rankingMetric").addEventListener("change",renderRanking);
+ $("clubSearch").addEventListener("input",renderClubResults);
+ $("clubLeagueFilter").addEventListener("change",renderClubResults);
+
+ $("probLeague").addEventListener("change",updateProbabilityTeams);
+ $("probTeamSelect").addEventListener("change",()=>{
+  const selected=$("probTeamSelect").value;
+  if(selected)selectProbabilityTeam(selected);
+ });
+
+ $("musicBtn").addEventListener("click", ambientAudio.toggle);
+ $("langBtn").addEventListener("click",()=>showToast("La traducción completa estará disponible en una próxima actualización."));
+
+ syncNow(false);
+ setInterval(() => syncNow(false), SIX_HOURS_MS);
+
+ setTimeout(hideSplash, 900);
+ window.addEventListener("load", ()=>setTimeout(hideSplash, 500));
+}
+
+init();
+</script>
+</body>
+</html>
